@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model user_contexts {
+  id           Int       @id @default(autoincrement())
+  user_id      Int?      @unique
+  resume_text  String?
+  jd_text      String?
+model User {
+  id                 String    @id @default(cuid())
+  name               String?
+  email              String?   @unique
+  emailVerified      DateTime?
+  image              String?
+  role               String    @default("FREE") // e.g., FREE, PREMIUM, ADMIN
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  subscription       Subscription?
+  // Add other profile fields as needed
+}
+
+  summary_text String?
+  created_at   DateTime? @default(now()) @db.Timestamptz(6)
+}

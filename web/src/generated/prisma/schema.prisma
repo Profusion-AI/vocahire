@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model user_contexts {
+  id           Int       @id @default(autoincrement())
+  user_id      Int?      @unique
+  resume_text  String?
+  jd_text      String?
+  summary_text String?
+  created_at   DateTime? @default(now()) @db.Timestamptz(6)
+}

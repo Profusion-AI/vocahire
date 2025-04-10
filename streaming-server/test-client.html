@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocaHire Streaming Test Client</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    button.secondary {
+      background-color: #2196F3;
+    }
+    button.danger {
+      background-color: #f44336;
+    }
+    input, select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .log-container {
+      max-height: 300px;
+      overflow-y: auto;
+      background-color: #f0f0f0;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #ccc;
+    }
+    .status-indicator.connected {
+      background-color: #4CAF50;
+    }
+    .status-indicator.authenticated {
+      background-color: #2196F3;
+    }
+    .status-indicator.streaming {
+      background-color: #f44336;
+    }
+    .audio-visualizer {
+      width: 100%;
+      height: 100px;
+      background-color: #000;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+    .participants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .participant {
+      background-color: #e0e0e0;
+      padding: 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>VocaHire Streaming Test Client</h1>
+    
+    <div class="card">
+      <h2>Connection Status</h2>
+      <div class="status">
+        <div class="status-indicator" id="connection-status"></div>
+        <span id="status-text">Disconnected</span>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Connection Controls</h2>
+      <div class="control-panel">
+        <div class="form-group">
+          <label for="server-url">Server URL</label>
+          <input type="text" id="server-url" value="ws://localhost:3002" />
+        </div>
+        
+        <div class="button-group">
+          <button id="connect-btn">Connect</button>
+          <button id="disconnect-btn" disabled>Disconnect</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Authentication</h2>
+      <div class="control-panel">
+        <div class="form-group">
+          <label for="auth-token">JWT Token (or mock token for testing)</label>
+          <input type="text" id="auth-token" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXItMSIsIm5hbWUiOiJUZXN0IFVzZXIiLCJpYXQiOjE2MTYxNjI4MDAsImV4cCI6MTkwMDAwMDAwMH0.8Fug0JG9vYlTKd3dGT3EG3QE12Ec5_8OKWJUFmwwYFc" />
+        </div>
+        
+        <button id="auth-btn" disabled>Authenticate</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Session Controls</h2>
+      <div class="control-panel">
+        <div class="form-group">
+          <label for="session-id">Session ID</label>
+          <input type="text" id="session-id" value="test-session-1" />
+        </div>
+        
+        <div class="form-group">
+          <label for="user-role">User Role</label>
+          <select id="user-role">
+            <option value="interviewer">Interviewer</option>
+            <option value="interviewee">Interviewee</option>
+          </select>
+        </div>
+        
+        <div class="button-group">
+          <button id="join-btn" disabled>Join Session</button>
+          <button id="leave-btn" disabled>Leave Session</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Audio Streaming</h2>
+      <div class="control-panel">
+        <div class="button-group">
+          <button id="start-stream-btn" disabled>Start Streaming</button>
+          <button id="stop-stream-btn" disabled>Stop Streaming</button>
+          <button id="send-audio-btn" class="secondary" disabled>Send Test Audio</button>
+        </div>
+        
+        <div class="audio-controls">
+          <h3>Received Audio</h3>
+          <audio id="audio-player" controls></audio>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Participants</h2>
+      <div id="participants-container" class="participants">
+        <!-- Participants will be added here dynamically -->
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>Log</h2>
+      <div class="log-container" id="log-container"></div>
+      <div class="button-group" style="margin-top: 10px;">
+        <button id="clear-log-btn" class="secondary">Clear Log</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // DOM Elements
+    const connectBtn = document.getElementById('connect-btn');
+    const disconnectBtn = document.getElementById('disconnect-btn');
+    const authBtn = document.getElementById('auth-btn');
+    const joinBtn = document.getElementById('join-btn');
+    const leaveBtn = document.getElementById('leave-btn');
+    const startStreamBtn = document.getElementById('start-stream-btn');
+    const stopStreamBtn = document.getElementById('stop-stream-btn');
+    const sendAudioBtn = document.getElementById('send-audio-btn');
+    const clearLogBtn = document.getElementById('clear-log-btn');
+    
+    const serverUrlInput = document.getElementById('server-url');
+    const authTokenInput = document.getElementById('auth-token');
+    const sessionIdInput = document.getElementById('session-id');
+    const userRoleSelect = document.getElementById('user-role');
+    
+    const connectionStatus = document.getElementById('connection-status');
+    const statusText = document.getElementById('status-text');
+    const logContainer = document.getElementById('log-container');
+    const participantsContainer = document.getElementById('participants-container');
+    const audioPlayer = document.getElementById('audio-player');
+    
+    // State
+    let ws = null;
+    let isConnected = false;
+    let isAuthenticated = false;
+    let isInSession = false;
+    let isStreaming = false;
+    let audioContext = null;
+    let mediaStream = null;
+    let mediaRecorder = null;
+    
+    // Audio chunks for received audio
+    const receivedChunks = [];
+    
+    // Function to log messages
+    function log(message, type = 'info') {
+      const timestamp = new Date().toISOString().split('T')[1].split('.')[0];
+      const logEntry = document.createElement('div');
+      logEntry.classList.add('log-entry', type);
+      logEntry.textContent = `[${timestamp}] ${message}`;
+      logContainer.appendChild(logEntry);
+      logContainer.scrollTop = logContainer.scrollHeight;
+    }
+    
+    // Update UI state
+    function updateUIState() {
+      connectBtn.disabled = isConnected;
+      disconnectBtn.disabled = !isConnected;
+      authBtn.disabled = !isConnected || isAuthenticated;
+      joinBtn.disabled = !isAuthenticated || isInSession;
+      leaveBtn.disabled = !isInSession;
+      startStreamBtn.disabled = !isInSession || isStreaming;
+      stopStreamBtn.disabled = !isStreaming;
+      sendAudioBtn.disabled = !isStreaming;
+      
+      // Update status indicator
+      connectionStatus.className = 'status-indicator';
+      if (isConnected) {
+        connectionStatus.classList.add('connected');
+        statusText.textContent = 'Connected';
+      } else {
+        statusText.textContent = 'Disconnected';
+      }
+      
+      if (isAuthenticated) {
+        statusText.textContent = 'Authenticated';
+        connectionStatus.classList.add('authenticated');
+      }
+      
+      if (isStreaming) {
+        statusText.textContent = 'Streaming';
+        connectionStatus.classList.add('streaming');
+      }
+    }
+    
+    // Connect to WebSocket server
+    connectBtn.addEventListener('click', () => {
+      const serverUrl = serverUrlInput.value.trim();
+      
+      if (!serverUrl) {
+        log('Server URL is required', 'error');
+        return;
+      }
+      
+      try {
+        ws = new WebSocket(serverUrl);
+        
+        ws.onopen = () => {
+          isConnected = true;
+          log(`Connected to ${serverUrl}`);
+          updateUIState();
+        };
+        
+        ws.onclose = () => {
+          isConnected = false;
+          isAuthenticated = false;
+          isInSession = false;
+          isStreaming = false;
+          log('Connection closed');
+          stopMediaRecording();
+          updateUIState();
+        };
+        
+        ws.onerror = (error) => {
+          log(`WebSocket error: ${error.message || 'Unknown error'}`, 'error');
+        };
+        
+        ws.onmessage = handleMessage;
+      } catch (error) {
+        log(`Connection error: ${error.message}`, 'error');
+      }
+    });
+    
+    // Disconnect from WebSocket server
+    disconnectBtn.addEventListener('click', () => {
+      if (ws) {
+        isStreaming = false;
+        stopMediaRecording();
+        
+        if (isInSession) {
+          ws.send(JSON.stringify({ type: 'leave-session' }));
+        }
+        
+        ws.close();
+        ws = null;
+      }
+    });
+    
+    // Authenticate
+    authBtn.addEventListener('click', () => {
+      const token = authTokenInput.value.trim();
+      
+      if (!token) {
+        log('Authentication token is required', 'error');
+        return;
+      }
+      
+      if (!ws || !isConnected) {
+        log('Not connected to server', 'error');
+        return;
+      }
+      
+      ws.send(JSON.stringify({
+        type: 'auth',
+        token
+      }));
+      
+      log('Sent authentication request');
+    });
+    
+    // Join session
+    joinBtn.addEventListener('click', () => {
+      const sessionId = sessionIdInput.value.trim();
+      const userRole = userRoleSelect.value;
+      
+      if (!sessionId) {
+        log('Session ID is required', 'error');
+        return;
+      }
+      
+      if (!ws || !isConnected || !isAuthenticated) {
+        log('Not authenticated', 'error');
+        return;
+      }
+      
+      ws.send(JSON.stringify({
+        type: 'join-session',
+        sessionId,
+        userRole
+      }));
+      
+      log(`Sent request to join session ${sessionId} as ${userRole}`);
+    });
+    
+    // Leave session
+    leaveBtn.addEventListener('click', () => {
+      if (!ws || !isConnected || !isInSession) {
+        log('Not in a session', 'error');
+        return;
+      }
+      
+      if (isStreaming) {
+        stopMediaRecording();
+        isStreaming = false;
+      }
+      
+      ws.send(JSON.stringify({
+        type: 'leave-session'
+      }));
+      
+      log('Sent request to leave session');
+    });
+    
+    // Start streaming
+    startStreamBtn.addEventListener('click', async () => {
+      if (!ws || !isConnected || !isInSession) {
+        log('Not in a session', 'error');
+        return;
+      }
+      
+      // Request microphone access
+      try {
+        // Create audio context if it doesn't exist
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        
+        // Get user media (microphone)
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        
+        // Create media recorder
+        mediaRecorder = new MediaRecorder(mediaStream);
+        
+        // Handle data available event
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data.size > 0 && ws && ws.readyState === WebSocket.OPEN) {
+            // Send audio data as binary
+            ws.send(event.data);
+            log(`Sent audio chunk: ${event.data.size} bytes`);
+          }
+        };
+        
+        // Start recording
+        mediaRecorder.start(100); // Collect data every 100ms
+        
+        // Send start-stream message
+        ws.send(JSON.stringify({
+          type: 'start-stream'
+        }));
+        
+        isStreaming = true;
+        log('Started audio streaming');
+        updateUIState();
+      } catch (error) {
+        log(`Error starting media stream: ${error.message}`, 'error');
+      }
+    });
+    
+    // Stop streaming
+    stopStreamBtn.addEventListener('click', () => {
+      if (!isStreaming) {
+        return;
+      }
+      
+      stopMediaRecording();
+      
+      // Send end-stream message
+      ws.send(JSON.stringify({
+        type: 'end-stream'
+      }));
+      
+      isStreaming = false;
+      log('Stopped audio streaming');
+      updateUIState();
+    });
+    
+    // Stop media recording
+    function stopMediaRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      
+      mediaRecorder = null;
+    }
+    
+    // Send test audio data
+    sendAudioBtn.addEventListener('click', () => {
+      if (!ws || !isConnected || !isInSession || !isStreaming) {
+        log('Not streaming', 'error');
+        return;
+      }
+      
+      // Create a simple sine wave as test audio data
+      const sampleRate = 44100;
+      const duration = 1; // 1 second
+      const frequency = 440; // A4 note
+      
+      const audioBuffer = audioContext.createBuffer(1, sampleRate * duration, sampleRate);
+      const channelData = audioBuffer.getChannelData(0);
+      
+      for (let i = 0; i < channelData.length; i++) {
+        channelData[i] = Math.sin(2 * Math.PI * frequency * i / sampleRate) * 0.5;
+      }
+      
+      // Convert to WAV
+      const audioDataView = encodeWAV(audioBuffer);
+      const audioBlob = new Blob([audioDataView], { type: 'audio/wav' });
+      
+      // Send audio blob
+      ws.send(audioBlob);
+      log(`Sent test audio: ${audioBlob.size} bytes`);
+    });
+    
+    // Create a simple WAV encoder for test audio
+    function encodeWAV(audioBuffer) {
+      const numChannels = audioBuffer.numberOfChannels;
+      const sampleRate = audioBuffer.sampleRate;
+      const format = 1; // PCM
+      const bitDepth = 16;
+      
+      const bytesPerSample = bitDepth / 8;
+      const blockAlign = numChannels * bytesPerSample;
+      
+      const buffer = audioBuffer.getChannelData(0);
+      const samples = buffer.length;
+      const dataSize = samples * blockAlign;
+      const bufferSize = 44 + dataSize;
+      
+      const arrayBuffer = new ArrayBuffer(bufferSize);
+      const view = new DataView(arrayBuffer);
+      
+      // RIFF identifier
+      writeString(view, 0, 'RIFF');
+      // RIFF chunk length
+      view.setUint32(4, 36 + dataSize, true);
+      // RIFF type
+      writeString(view, 8, 'WAVE');
+      // format chunk identifier
+      writeString(view, 12, 'fmt ');
+      // format chunk length
+      view.setUint32(16, 16, true);
+      // sample format (raw)
+      view.setUint16(20, format, true);
+      // channel count
+      view.setUint16(22, numChannels, true);
+      // sample rate
+      view.setUint32(24, sampleRate, true);
+      // byte rate (sample rate * block align)
+      view.setUint32(28, sampleRate * blockAlign, true);
+      // block align (channel count * bytes per sample)
+      view.setUint16(32, blockAlign, true);
+      // bits per sample
+      view.setUint16(34, bitDepth, true);
+      // data chunk identifier
+      writeString(view, 36, 'data');
+      // data chunk length
+      view.setUint32(40, dataSize, true);
+      
+      // Write audio data
+      floatTo16BitPCM(view, 44, buffer);
+      
+      return view;
+    }
+    
+    function writeString(view, offset, string) {
+      for (let i = 0; i < string.length; i++) {
+        view.setUint8(offset + i, string.charCodeAt(i));
+      }
+    }
+    
+    function floatTo16BitPCM(view, offset, input) {
+      for (let i = 0; i < input.length; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, input[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+    }
+    
+    // Handle incoming WebSocket messages
+    function handleMessage(event) {
+      // Handle binary data (audio)
+      if (event.data instanceof Blob) {
+        log(`Received audio data: ${event.data.size} bytes`);
+        
+        // Play received audio
+        receivedChunks.push(event.data);
+        const audioBlob = new Blob(receivedChunks, { type: 'audio/webm' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        audioPlayer.src = audioUrl;
+        audioPlayer.play().catch(err => console.error('Error playing audio:', err));
+        
+        // Limit the number of chunks we keep
+        if (receivedChunks.length > 10) {
+          receivedChunks.shift();
+        }
+        
+        return;
+      }
+      
+      // Handle text messages
+      try {
+        const data = JSON.parse(event.data);
+        log(`Received message: ${JSON.stringify(data)}`);
+        
+        switch (data.type) {
+          case 'auth':
+            if (data.status === 'success') {
+              isAuthenticated = true;
+              log('Authentication successful');
+              updateUIState();
+            } else {
+              log('Authentication failed', 'error');
+            }
+            break;
+            
+          case 'join-session':
+            if (data.status === 'success') {
+              isInSession = true;
+              log(`Joined session: ${data.sessionId}`);
+              updateUIState();
+            } else {
+              log('Failed to join session', 'error');
+            }
+            break;
+            
+          case 'leave-session':
+            if (data.status === 'success') {
+              isInSession = false;
+              log('Left session');
+              updateUIState();
+            }
+            break;
+            
+          case 'start-stream':
+            if (data.status === 'success') {
+              log('Stream start acknowledged');
+            }
+            break;
+            
+          case 'end-stream':
+            if (data.status === 'success') {
+              log('Stream end acknowledged');
+            }
+            break;
+            
+          case 'participant-joined':
+            log(`Participant joined: ${data.userId} (${data.userRole})`);
+            addParticipant(data.userId, data.userRole);
+            break;
+            
+          case 'participant-left':
+            log(`Participant left: ${data.userId} (${data.userRole})`);
+            removeParticipant(data.userId);
+            break;
+            
+          case 'stream-started':
+            log(`Participant started streaming: ${data.userId} (${data.userRole})`);
+            updateParticipantStatus(data.userId, 'streaming');
+            break;
+            
+          case 'stream-ended':
+            log(`Participant ended streaming: ${data.userId} (${data.userRole})`);
+            updateParticipantStatus(data.userId, 'in-session');
+            break;
+            
+          case 'error':
+            log(`Error: ${data.message}`, 'error');
+            break;
+            
+          default:
+            log(`Unknown message type: ${data.type}`);
+        }
+      } catch (error) {
+        log(`Error parsing message: ${error.message}`, 'error');
+      }
+    }
+    
+    // Add participant to UI
+    function addParticipant(userId, userRole) {
+      if (document.getElementById(`participant-${userId}`)) {
+        return; // Already added
+      }
+      
+      const participant = document.createElement('div');
+      participant.id = `participant-${userId}`;
+      participant.className = 'participant';
+      
+      const statusDot = document.createElement('div');
+      statusDot.className = 'status-indicator connected';
+      
+      const label = document.createElement('span');
+      label.textContent = `${userId} (${userRole})`;
+      
+      participant.appendChild(statusDot);
+      participant.appendChild(label);
+      participantsContainer.appendChild(participant);
+    }
+    
+    // Remove participant from UI
+    function removeParticipant(userId) {
+      const participant = document.getElementById(`participant-${userId}`);
+      if (participant) {
+        participantsContainer.removeChild(participant);
+      }
+    }
+    
+    // Update participant status in UI
+    function updateParticipantStatus(userId, status) {
+      const participant = document.getElementById(`participant-${userId}`);
+      if (!participant) {
+        return;
+      }
+      
+      const statusDot = participant.querySelector('.status-indicator');
+      statusDot.className = 'status-indicator';
+      
+      switch (status) {
+        case 'in-session':
+          statusDot.classList.add('connected');
+          break;
+        case 'streaming':
+          statusDot.classList.add('streaming');
+          break;
+        default:
+          statusDot.classList.add('connected');
+      }
+    }
+    
+    // Clear log
+    clearLogBtn.addEventListener('click', () => {
+      logContainer.innerHTML = '';
+    });
+    
+    // Initialize UI
+    updateUIState();
+    log('Test client initialized');
+  </script>
+</body>
+</html>
