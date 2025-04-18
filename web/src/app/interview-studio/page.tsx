@@ -1,7 +1,8 @@
+"use client";
 import React from 'react';
-import Button from '@/components/ui/Button'; // Adjust path as needed
-import Input from '@/components/ui/Input'; // Adjust path as needed
-import Select from '@/components/ui/Select'; // Adjust path as needed
+import Button from '../../components/ui/Button'; // Adjust path as needed
+import Input from '../../components/ui/Input'; // Adjust path as needed
+import Select from '../../components/ui/Select'; // Adjust path as needed
 
 const InterviewStudioPage: React.FC = () => {
   // Example options for select dropdown

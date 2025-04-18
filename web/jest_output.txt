@@ -1,0 +1,394 @@
+FAIL src/__tests__/components/StrengthsList.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/ScoreRingGroup.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/ScoreRing.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/PerformanceChart.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/PremiumOverlay.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/ImprovementsList.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/components/FeedbackSummary.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/app/InterviewResultsPage.test.tsx
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/api/subscriptions.test.ts
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/api/feedback.test.ts
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL src/__tests__/test-utils.ts
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL .ariana/test/api.test.js
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+FAIL test/api.test.js
+  ● Test suite failed to run
+
+    ReferenceError: ReadableStream is not defined
+
+      15 | if (typeof global.fetch === 'undefined') {
+      16 |   // eslint-disable-next-line @typescript-eslint/no-var-requires
+    > 17 |   const { fetch, Request, Response, Headers } = require('undici');
+         |                                                 ^
+      18 |   global.fetch = fetch;
+      19 |   global.Request = Request;
+      20 |   global.Response = Response;
+
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/webidl.js:471:58)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/util.js:12:20)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/headers.js:11:5)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/response.js:3:90)
+      at Object.<anonymous> (node_modules/undici/lib/web/fetch/index.js:12:5)
+      at Object.<anonymous> (node_modules/undici/index.js:117:19)
+      at Object.require (jest.setup.js:17:49)
+
+-----------------------------------------|---------|----------|---------|---------|-------------------
+File                                     | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------------------------------|---------|----------|---------|---------|-------------------
+All files                                |       0 |        0 |       0 |       0 |                   
+ src                                     |       0 |        0 |       0 |       0 |                   
+  instrumentation-client.ts              |       0 |      100 |     100 |       0 | 5-30              
+  instrumentation.ts                     |       0 |        0 |       0 |       0 | 1-13              
+  middleware.ts                          |       0 |        0 |       0 |       0 | 1-68              
+ src/app                                 |       0 |        0 |       0 |       0 |                   
+  global-error.tsx                       |       0 |      100 |       0 |       0 | 3-9               
+  layout.tsx                             |       0 |      100 |       0 |       0 | 2-19              
+  page.tsx                               |       0 |        0 |       0 |       0 | 1-16              
+ src/app/analytics                       |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 1-92              
+ src/app/api/auth                        |       0 |        0 |       0 |       0 |                   
+  auth-options.ts                        |       0 |        0 |       0 |       0 | 1-85              
+ src/app/api/auth/[...nextauth]          |       0 |      100 |     100 |       0 |                   
+  route.ts                               |       0 |      100 |     100 |       0 | 1-8               
+ src/app/api/feedback/[sessionId]        |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-415             
+ src/app/api/files                       |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-134             
+ src/app/api/files/[id]                  |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-124             
+ src/app/api/files/download-url/[fileId] |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-71              
+ src/app/api/files/upload-url            |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-67              
+ src/app/api/sentry-example-api          |       0 |      100 |       0 |       0 |                   
+  route.ts                               |       0 |      100 |       0 |       0 | 1-8               
+ src/app/api/sessions                    |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-239             
+ src/app/api/sessions/[sessionID]        |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-206             
+ src/app/api/subscriptions               |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-64              
+ src/app/api/user/profile                |       0 |        0 |       0 |       0 |                   
+  route.ts                               |       0 |        0 |       0 |       0 | 1-86              
+ src/app/auth/error                      |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 3-29              
+ src/app/auth/register                   |       0 |      100 |       0 |       0 |                   
+  page.tsx                               |       0 |      100 |       0 |       0 | 3-5               
+ src/app/auth/signin                     |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 3-111             
+ src/app/dashboard                       |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 1-137             
+ src/app/interview-studio                |       0 |      100 |       0 |       0 |                   
+  page.tsx                               |       0 |      100 |       0 |       0 | 1-54              
+ src/app/interview/new                   |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 11-281            
+ src/app/interview/results/[sessionId]   |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 3-189             
+ src/app/interview/session/[sessionId]   |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 3-436             
+ src/app/sentry-example-page             |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 3-41              
+ src/app/settings                        |       0 |        0 |       0 |       0 |                   
+  page.tsx                               |       0 |        0 |       0 |       0 | 1-81              
+ src/components                          |       0 |        0 |       0 |       0 |                   
+  AudioVisualizer.tsx                    |       0 |      100 |       0 |       0 | 1-15              
+  AuthProvider.tsx                       |       0 |      100 |       0 |       0 | 3-11              
+  Dashboard.tsx                          |       0 |        0 |       0 |       0 | 3-296             
+  SignInButton.tsx                       |       0 |      100 |       0 |       0 | 3-9               
+  SignOutButton.tsx                      |       0 |      100 |       0 |       0 | 3-9               
+ src/components/feedback                 |       0 |        0 |       0 |       0 |                   
+  FeedbackModal.tsx                      |       0 |        0 |       0 |       0 | 1-203             
+  FeedbackSummary.tsx                    |       0 |        0 |       0 |       0 | 1-137             
+  ImprovementsList.tsx                   |       0 |        0 |       0 |       0 | 1-72              
+  PerformanceChart.tsx                   |       0 |        0 |       0 |       0 | 1-114             
+  PremiumOverlay.tsx                     |       0 |        0 |       0 |       0 | 1-56              
+  ScoreRing.tsx                          |       0 |        0 |       0 |       0 | 1-140             
+  ScoreRingGroup.tsx                     |       0 |      100 |       0 |       0 | 1-51              
+  StrengthsList.tsx                      |       0 |      100 |       0 |       0 | 1-32              
+ src/components/layout                   |       0 |        0 |       0 |       0 |                   
+  PageTransitionLayout.tsx               |       0 |        0 |       0 |       0 | 3-67              
+ src/components/navigation               |       0 |        0 |       0 |       0 |                   
+  MainNavigation.tsx                     |       0 |        0 |       0 |       0 | 3-176             
+ src/components/ui                       |       0 |        0 |       0 |       0 |                   
+  Button.tsx                             |       0 |        0 |       0 |       0 | 1-60              
+  Checkbox.tsx                           |       0 |        0 |       0 |       0 | 1-81              
+  DashboardWidget.tsx                    |       0 |        0 |       0 |       0 | 3-317             
+  Input.tsx                              |       0 |        0 |       0 |       0 | 1-96              
+  Select.tsx                             |       0 |        0 |       0 |       0 | 1-124             
+  Spinner.tsx                            |       0 |        0 |       0 |       0 | 1-25              
+ src/generated/prisma                    |       0 |        0 |       0 |       0 |                   
+  client.js                              |       0 |      100 |     100 |       0 | 1                 
+  default.js                             |       0 |      100 |     100 |       0 | 1                 
+  edge.js                                |       0 |        0 |       0 |       0 | 2-257             
+  index-browser.js                       |       0 |        0 |       0 |       0 | 2-244             
+  index.js                               |       0 |        0 |       0 |       0 | 2-279             
+  wasm.js                                |       0 |        0 |       0 |       0 | 2-244             
+ src/generated/prisma/runtime            |       0 |        0 |       0 |       0 |                   
+  edge-esm.js                            |       0 |        0 |       0 |       0 | 1-30              
+  edge.js                                |       0 |        0 |       0 |       0 | 1-30              
+  index-browser.js                       |       0 |        0 |       0 |       0 | 1                 
+  library.js                             |       0 |        0 |       0 |       0 | 1-131             
+  react-native.js                        |       0 |        0 |       0 |       0 | 1-79              
+  wasm.js                                |       0 |        0 |       0 |       0 | 1-31              
+ src/lib                                 |       0 |        0 |     100 |       0 |                   
+  prisma.ts                              |       0 |        0 |     100 |       0 | 1-11              
+ src/middlewareUtils                     |       0 |        0 |       0 |       0 |                   
+  auth.ts                                |       0 |        0 |       0 |       0 | 1-115             
+  authorization.ts                       |       0 |        0 |       0 |       0 | 1-163             
+  index.ts                               |       0 |      100 |     100 |       0 | 2-5               
+  rateLimit.ts                           |       0 |        0 |       0 |       0 | 1-158             
+  validation.ts                          |       0 |        0 |       0 |       0 | 1-172             
+ src/scripts                             |       0 |        0 |       0 |       0 |                   
+  security-checker.ts                    |       0 |        0 |       0 |       0 | 12-204            
+ src/types                               |       0 |      100 |     100 |       0 |                   
+  feedback.ts                            |       0 |      100 |     100 |       0 | 61                
+ src/utils                               |       0 |        0 |       0 |       0 |                   
+  db.ts                                  |       0 |        0 |       0 |       0 | 48-290            
+  mediaDevicesHelper.js                  |       0 |        0 |       0 |       0 | 1-35              
+  s3.ts                                  |       0 |        0 |       0 |       0 | 1-156             
+  websocketAudio.ts                      |       0 |        0 |       0 |       0 | 8-417             
+-----------------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 13 failed, 13 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        6.993 s
+Ran all test suites.

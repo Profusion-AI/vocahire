@@ -7,7 +7,7 @@ import {
   TranscriptionStartMessage,
   TranscriptionResponseMessage,
   TranscriptionErrorMessage
-} from '../../../shared/types/transcription';
+} from '@shared/transcription';
 
 // WebSocket client information
 interface Client {

@@ -78,3 +78,4 @@ export interface TranscriptionWebhookPayload {
   error?: string;
   timestamp: number;
 }
+export type { WordTiming, PauseTiming }; // Use export type for isolatedModules compatibility

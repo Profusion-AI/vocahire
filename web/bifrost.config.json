@@ -1,0 +1,6 @@
+{
+    "projectName": "VocaHireWeb",
+    "description": "Next.js web application for VocaHire coaching platform with TypeScript, Prisma, and NextAuth",
+    "path": "/vocahire-web",
+    "port": 5645
+}

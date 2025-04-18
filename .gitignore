@@ -1,0 +1,8 @@
+.ariana/
+.traces/
+.ariana_saved_traces/
+.vault_secret_key
+node_modules
+
+# Sentry Config File
+.env.sentry-build-plugin

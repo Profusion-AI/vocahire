@@ -1,0 +1,27 @@
+{
+  "name": "coaching-service-v2",
+  "version": "1.0.0",
+  "description": "Reengineered Real-Time Coaching Service integrating OpenAI Agents SDK and OpenAI Responses API",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.13.0",
+    "bull": "^4.0.0",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "typescript": "^4.9.5",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "@types/express": "^4.17.17",
+    "@types/ws": "^8.5.4",
+    "@types/jest": "^29.5.0",
+    "@types/node": "^18.16.0",
+    "@types/bull": "^3.15.6"
+  }
+}

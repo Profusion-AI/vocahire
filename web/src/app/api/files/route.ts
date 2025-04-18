@@ -1,14 +1,13 @@
 import { NextResponse } from 'next/server';
-import { getUserFiles, createFile, type FileMetadata } from '@/utils/db';
+import { getUserFiles, createFile } from '@/utils/db';
 import { z } from 'zod';
 import {
   withAuth,
   withAuthValidation,
   withRateLimit,
   AuthenticatedRequest,
-  ValidationSchemas,
-  RateLimiters
-} from '@/middleware';
+  ValidationSchemas
+} from '@/middlewareUtils';
 
 // Define the response interface to match what the frontend expects
 interface FileResponse {
@@ -70,9 +69,13 @@ export const GET = withAuth(
 
           // Return the files with a 200 OK status
           return NextResponse.json(formattedFiles, { status: 200 });
-        } catch (error: any) {
+        } catch (error: unknown) {
           // Log the error (in a production environment, use proper logging)
-          console.error('Error retrieving files:', error.message);
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error retrieving files:', (error as { message: string }).message);
+          } else {
+            console.error('Error retrieving files:', error);
+          }
           
           // Return a friendly error message to the client
           return NextResponse.json(
@@ -119,9 +122,13 @@ export const POST = withAuth(
 
           // Return the newly created file metadata with a 201 Created status
           return NextResponse.json(formattedFile, { status: 201 });
-        } catch (error: any) {
+        } catch (error: unknown) {
           // Log the error (in a production environment, use proper logging)
-          console.error('Error creating file metadata:', error.message);
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error creating file metadata:', (error as { message: string }).message);
+          } else {
+            console.error('Error creating file metadata:', error);
+          }
           
           // Return a friendly error message to the client
           return NextResponse.json(

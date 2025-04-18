@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import { SessionFeedback, SubscriptionTier, FeedbackScore, FeedbackPoint } from '../types/feedback';
 
 // Mock feedback data

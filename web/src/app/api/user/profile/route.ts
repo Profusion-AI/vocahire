@@ -1,12 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getUserProfile, updateUserProfile, type UserProfile } from '@/utils/db';
-import {
-  withAuth,
-  withAuthValidation,
-  withRateLimit,
-  AuthenticatedRequest,
-  ValidationSchemas
-} from '@/middleware';
+import { withAuth, AuthenticatedRequest } from '@/middlewareUtils/auth';
+import { withAuthValidation, ValidationSchemas } from '@/middlewareUtils/validation';
+import { withRateLimit } from '@/middlewareUtils/rateLimit';
 
 // GET handler - Fetches the authenticated user's profile
 export const GET = withAuth(
@@ -28,9 +24,13 @@ export const GET = withAuth(
 
         // Return the profile with a 200 OK status
         return NextResponse.json(profile, { status: 200 });
-      } catch (error: any) {
+      } catch (error: unknown) {
         // Log the error (in a production environment, use proper logging)
-        console.error('Error retrieving user profile:', error.message);
+        if (error && typeof error === "object" && "message" in error) {
+          console.error('Error retrieving user profile:', (error as { message: string }).message);
+        } else {
+          console.error('Error retrieving user profile:', error);
+        }
         
         // Return a friendly error message to the client
         return NextResponse.json(
@@ -54,18 +54,22 @@ export const PUT = withAuth(
           // Prevent updating of critical fields (redundant with schema validation)
           // but kept as an extra security measure
           const safeData = { ...data };
-          delete (safeData as any).id;
-          delete (safeData as any).email;
-          delete (safeData as any).created_at;
+          delete (safeData as Record<string, unknown>).id;
+          delete (safeData as Record<string, unknown>).email;
+          delete (safeData as Record<string, unknown>).created_at;
           
           // Update the user's profile in the database
           const updatedProfile = await updateUserProfile(userEmail, safeData);
 
           // Return the updated profile with a 200 OK status
           return NextResponse.json(updatedProfile, { status: 200 });
-        } catch (error: any) {
+        } catch (error: unknown) {
           // Log the error (in a production environment, use proper logging)
-          console.error('Error updating user profile:', error.message);
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error updating user profile:', (error as { message: string }).message);
+          } else {
+            console.error('Error updating user profile:', error);
+          }
           
           // Return a friendly error message to the client
           return NextResponse.json(

@@ -34,3 +34,29 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Docker Usage
+
+### Build and Run the Web Platform (Production)
+
+```sh
+docker build -t vocahire-web .
+docker run -p 3000:3000 --env-file .env vocahire-web
+```
+
+### Using Docker Compose (Recommended for Multi-Service Setup)
+
+From the `vocahire-coach` directory:
+
+```sh
+docker compose up --build web
+```
+
+This will build and start the web platform in production mode, along with any dependent services defined in `docker-compose.yml`.
+
+- The app will be available at [http://localhost:3000](http://localhost:3000).
+- Ensure your `.env` file is properly configured before building.
+
+### Local Development
+
+For local development with hot-reloading, use `npm run dev` outside Docker, or adjust the `docker-compose.yml` to mount source code and set `NODE_ENV=development`.

@@ -2,15 +2,25 @@
   "compilerOptions": {
     "target": "ES2020",
     "module": "commonjs",
+    "moduleResolution": "node",
     "lib": ["es2020", "dom"],
+    "baseUrl": "..", // Relative to this file (ai-services/)
+    "paths": {
+      "@shared/*": ["shared/types/*"] // Relative to baseUrl
+    },
+    // Keep rootDir commented or remove if not needed, rootDirs is often sufficient
     "outDir": "./dist",
-    "rootDir": "../",
     "strict": true,
-    "esModuleInterop": true,
+    "esModuleInterop": true, // Good practice
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true
+    "isolatedModules": true, // Ensure this is enabled
+    "resolveJsonModule": true,
+    "typeRoots": ["./node_modules/@types", "../shared/types"], // Relative to this file
+    "types": ["jest", "node"],
+    // rootDirs helps TSC map source roots for module resolution
+    "rootDirs": ["src", "../shared"]
   },
-  "include": ["src/**/*", "../shared/**/*"],
+  "include": ["src/**/*", "../shared/types/**/*"], // Relative to this file
   "exclude": ["node_modules", "**/*.spec.ts"]
 }
