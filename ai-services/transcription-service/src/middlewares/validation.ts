@@ -16,10 +16,12 @@ export const validateRequest = (
   if (!errors.isEmpty()) {
     // Extract validation error details
     const errorMessages = errors.array().map(err => {
-      if ('msg' in err) {
-        return `${err.msg}${err.param ? ` (${err.param})` : ''}`;
+      // Check if it's a field validation error to safely access 'path'
+      if (err.type === 'field') {
+        return `${err.msg}${err.path ? ` (${err.path})` : ''}`;
       }
-      return JSON.stringify(err);
+      // Fallback for other error types (like alternative errors)
+      return err.msg || JSON.stringify(err);
     });
 
     // Create an error with the details

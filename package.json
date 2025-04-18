@@ -15,5 +15,11 @@
   "bugs": {
     "url": "https://github.com/Profusion-AI/vocahire/issues"
   },
-  "homepage": "https://github.com/Profusion-AI/vocahire#readme"
+  "homepage": "https://github.com/Profusion-AI/vocahire#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  },
+  "dependencies": {
+    "@sentry/nextjs": "^9.13.0"
+  }
 }

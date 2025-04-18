@@ -1,0 +1,2 @@
+This is a placeholder file for Playwright E2E file upload tests.
+Replace this file with a real audio file for full E2E fidelity if needed.

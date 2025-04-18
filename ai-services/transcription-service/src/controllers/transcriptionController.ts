@@ -2,8 +2,8 @@ import { Request, Response, NextFunction } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { ApiError } from '../middlewares/errorHandler';
 import { TranscriptionService } from '../services/transcriptionService';
-import { JobStatus } from '../../../shared/types/common';
-import { TranscriptionJobRequest, TranscriptionJobCreationResponse } from '../../../shared/types/transcription';
+import { JobStatus } from '@shared/common';
+import { TranscriptionJobRequest, TranscriptionJobCreationResponse } from '@shared/transcription';
 
 export class TranscriptionController {
   private transcriptionService: TranscriptionService;

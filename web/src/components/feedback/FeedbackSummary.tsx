@@ -119,7 +119,7 @@ const FeedbackSummary: React.FC<FeedbackSummaryProps> = ({
                   <p className="font-medium">Most Common Filler Words:</p>
                   <ul className="list-disc list-inside">
                     {feedback.analytics.most_frequent_filler_words.map((item, index) => (
-                      <li key={index}>"{item.word}" - {item.count} times</li>
+                      <li key={index}>&quot;{item.word}&quot; - {item.count} times</li>
                     ))}
                   </ul>
                 </div>

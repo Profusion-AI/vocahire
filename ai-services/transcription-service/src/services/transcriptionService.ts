@@ -1,11 +1,11 @@
 import axios from 'axios';
-import { JobStatus } from '../../../shared/types/common';
-import { 
-  TranscriptionJobRequest, 
-  TranscriptionResult, 
-  WordTiming, 
-  PacingInfo 
-} from '../../../shared/types/transcription';
+import { JobStatus } from '@shared/common';
+import {
+  TranscriptionJobRequest,
+  TranscriptionResult,
+  WordTiming,
+  PacingInfo
+} from '@shared/transcription';
 
 // In-memory storage for job data (would be a database in production)
 interface JobStorage {

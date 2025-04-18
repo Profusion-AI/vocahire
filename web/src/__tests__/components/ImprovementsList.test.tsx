@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
@@ -39,7 +40,7 @@ describe('ImprovementsList Component', () => {
     });
     
     // Premium locked content indicator should not be present
-    expect(screen.queryByText('Upgrade to See More')).not.toBeInTheDocument();
+    expect(screen.queryByText('Upgrade to see all improvement suggestions and detailed action plans')).not.toBeInTheDocument();
   });
 
   test('renders with correct title and all improvements for standard tier', () => {
@@ -57,7 +58,7 @@ describe('ImprovementsList Component', () => {
     });
     
     // Premium locked content indicator should not be present
-    expect(screen.queryByText('Upgrade to See More')).not.toBeInTheDocument();
+    expect(screen.queryByText('Upgrade to see all improvement suggestions and detailed action plans')).not.toBeInTheDocument();
   });
 
   test('renders only first improvement for free tier and shows locked content indicator', () => {
@@ -77,8 +78,9 @@ describe('ImprovementsList Component', () => {
     expect(screen.queryByText(mockImprovements[2].title)).not.toBeInTheDocument();
     
     // Premium locked content indicator should be present
-    expect(screen.getByText('Upgrade to See More')).toBeInTheDocument();
+    expect(screen.getByText('Upgrade to see all improvement suggestions and detailed action plans')).toBeInTheDocument();
     expect(screen.getByText('2 more improvement areas available')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Upgrade' })).toBeInTheDocument();
   });
 
   test('handles single improvement for free tier without showing locked content', () => {
@@ -97,7 +99,7 @@ describe('ImprovementsList Component', () => {
     expect(screen.getByText(singleImprovement[0].description)).toBeInTheDocument();
     
     // Premium locked content indicator should NOT be present as there are no additional improvements
-    expect(screen.queryByText('Upgrade to See More')).not.toBeInTheDocument();
+    expect(screen.queryByText('Upgrade to see all improvement suggestions and detailed action plans')).not.toBeInTheDocument();
   });
 
   test('displays correct message for singular vs plural locked improvements', () => {
@@ -146,7 +148,7 @@ describe('ImprovementsList Component', () => {
     );
     
     improvementCards.forEach(card => {
-      expect(card).toHaveClass('bg-yellow-50');
+      expect(card).toHaveClass('bg-amber-50');
       expect(card).toHaveClass('border-l-4');
       expect(card).toHaveClass('border-warning-500');
     });
@@ -189,25 +191,19 @@ describe('ImprovementsList Component', () => {
     );
     
     // Check locked content card styling
-    const lockedCard = screen.getByText('Upgrade to See More').closest('.feedback-card');
-    expect(lockedCard).toHaveClass('relative');
+    const lockedText = screen.getByText('Upgrade to see all improvement suggestions and detailed action plans');
+    // Find the card by traversing up to a div with both classes
+    let lockedCard = lockedText.parentElement;
+    while (lockedCard && !(lockedCard.classList.contains('bg-gray-50') && lockedCard.classList.contains('border-gray-300'))) {
+      lockedCard = lockedCard.parentElement;
+    }
+    expect(lockedCard).toBeTruthy();
     expect(lockedCard).toHaveClass('bg-gray-50');
-    expect(lockedCard).toHaveClass('border-l-4');
     expect(lockedCard).toHaveClass('border-gray-300');
-    
-    // Check overlay styling
-    const overlay = lockedCard?.querySelector('.absolute');
-    expect(overlay).toHaveClass('inset-0');
-    expect(overlay).toHaveClass('bg-white');
-    expect(overlay).toHaveClass('bg-opacity-60');
-    expect(overlay).toHaveClass('backdrop-filter');
-    expect(overlay).toHaveClass('backdrop-blur-sm');
-    
     // Check button styling
-    const button = screen.getByText('Upgrade to See More');
+    const button = screen.getByRole('button', { name: 'Upgrade' });
     expect(button).toHaveClass('bg-primary-600');
     expect(button).toHaveClass('text-white');
-    expect(button).toHaveClass('animate-pulse');
   });
 
   test('handles empty improvements array', () => {

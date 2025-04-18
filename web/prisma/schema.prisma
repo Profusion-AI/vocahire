@@ -1,6 +1,5 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -13,22 +12,81 @@ model user_contexts {
   user_id      Int?      @unique
   resume_text  String?
   jd_text      String?
+  summary_text String?
+  created_at   DateTime? @default(now()) @db.Timestamptz(6)
+}
+
 model User {
-  id                 String    @id @default(cuid())
+  id                 String         @id @default(cuid())
   name               String?
-  email              String?   @unique
+  email              String?        @unique
   emailVerified      DateTime?
   image              String?
-  role               String    @default("FREE") // e.g., FREE, PREMIUM, ADMIN
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  role               String         @default("FREE") // e.g., FREE, PREMIUM, ADMIN
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
   accounts           Account[]
   sessions           Session[]
   subscription       Subscription?
+  interviewSessions  InterviewSession[] @relation("UserToInterviewSession")
   // Add other profile fields as needed
 }
 
-  summary_text String?
-  created_at   DateTime? @default(now()) @db.Timestamptz(6)
+model Account {
+  id                 String   @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?  @db.Text
+  access_token       String?  @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?  @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subscription {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  plan                String   // e.g., BASIC, PREMIUM, ENTERPRISE
+  stripeCustomerId    String?
+  stripeSubscriptionId String?
+  status              String   // active, canceled, expired, etc.
+  currentPeriodStart  DateTime @default(now())
+  currentPeriodEnd    DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  
+  user                User     @relation(fields: [userId], references: [id])
+}
+
+model InterviewSession {
+  id                  String   @id @default(uuid())
+  userId              String
+  type                String
+  jobTitle            String?
+  company             String?
+  startTime           DateTime @default(now())
+  endTime             DateTime?
+  status              String
+  transcriptAvailable Boolean  @default(false)
+  transcriptUrl       String?
+  feedbackId          String?
+  duration            Int?
+  user                User     @relation("UserToInterviewSession", fields: [userId], references: [id], onDelete: Cascade)
 }

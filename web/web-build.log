@@ -1,0 +1,37 @@
+
+> web@0.1.0 build
+> next build
+
+   ▲ Next.js 15.3.0
+   - Environments: .env.local, .env
+   - Experiments (use with caution):
+     · clientTraceMetadata
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Serializing big strings (245kiB) impacts deserialization performance (consider using Buffer instead and decode when needed)
+ ✓ Compiled successfully in 18.0s
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/components/AudioVisualizer.tsx
+3:11  Error: An empty interface declaration allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowInterfaces' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead.  @typescript-eslint/no-empty-object-type
+7:58  Error: 'props' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/middlewareUtils/validation.ts
+128:5  Warning: Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any').
+154:5  Warning: Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any').
+
+./src/utils/db.ts
+72:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+101:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+138:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+202:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+226:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+258:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+288:19  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth/next';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/app/api/auth/auth-options';
 import { z } from 'zod';
-import { InterviewSession, SessionStatus } from '@/types/session';
+import { InterviewSession } from '@/types/session';
 
 // Access the shared in-memory sessions array
 // In a real application, this would be replaced with database calls
-let sessions: InterviewSession[] = [];
+const sessions: InterviewSession[] = [];
 
 // Schema for session updates
 const sessionUpdateSchema = z.object({
@@ -21,10 +21,8 @@ const sessionUpdateSchema = z.object({
  * GET /api/sessions/[id]
  * Get a specific session by ID
  */
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // Get the user session
     const session = await getServerSession(authOptions);
@@ -72,10 +70,8 @@ export async function GET(
  * PATCH /api/sessions/[id]
  * Update a session status
  */
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // Get the user session
     const session = await getServerSession(authOptions);
@@ -165,10 +161,8 @@ export async function PATCH(
  * DELETE /api/sessions/[id]
  * Delete a session
  */
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   try {
     // Get the user session
     const session = await getServerSession(authOptions);

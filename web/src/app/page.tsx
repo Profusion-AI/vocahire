@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getServerSession } from "next-auth/next";
 // Assuming the handler is correctly exported from the route file
 // Adjust the import path if your handler setup is different

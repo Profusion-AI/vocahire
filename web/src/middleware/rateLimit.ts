@@ -105,8 +105,8 @@ export function rateLimit(customOptions: Partial<RateLimitOptions> = {}) {
       response.headers.set('X-RateLimit-Reset', resetTimeSeconds.toString());
       
       return response;
-    } catch (error: any) {
-      console.error('Rate limiting error:', error.message);
+    } catch (error) {
+      console.error('Rate limiting error:', (error as Error).message);
       
       // In case of an error, allow the request to proceed
       return next();
@@ -143,8 +143,8 @@ export function createRateLimiter(name: string, options: Partial<RateLimitOption
 export function withRateLimit(options: Partial<RateLimitOptions> = {}) {
   const rateLimiter = rateLimit(options);
   
-  return function(handler: (req: NextRequest, ...args: any[]) => Promise<NextResponse>) {
-    return async function(req: NextRequest, ...args: any[]): Promise<NextResponse> {
+  return function(handler: (req: NextRequest, ...args: unknown[]) => Promise<NextResponse>) {
+    return async function(req: NextRequest, ...args: unknown[]): Promise<NextResponse> {
       return rateLimiter(req, async () => {
         return handler(req, ...args);
       });

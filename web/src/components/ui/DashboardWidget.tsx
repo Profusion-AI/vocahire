@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Spinner from './Spinner';
@@ -8,52 +10,53 @@ import {
   ArrowsPointingInIcon,
   FunnelIcon,
   CheckIcon,
-  XMarkIcon,
+  // XMarkIcon, // Removed unused icon
   ArrowPathIcon,
   ArrowUturnLeftIcon, // Added this icon
   ExclamationTriangleIcon,
   WindowIcon, // Placeholder for Minimize (using a generic icon for now)
-  ComputerDesktopIcon // Placeholder for Restore (using a generic icon for now)
+  // ComputerDesktopIcon // Removed unused icon
 } from '@heroicons/react/24/outline'; // Using outline icons
 
 type WidgetState = 'collapsed' | 'expanded' | 'loading' | 'filtering' | 'minimized';
 
-interface DashboardWidgetProps {
+interface DashboardWidgetProps<TData = unknown> { // Make component generic
   title: string;
   widgetId: string;
   initialState?: WidgetState;
   collapsedHeight?: string;
   expandedHeight?: string;
   minimizedDimensions?: { width: string; height: string };
-  fetchData?: (filters?: Record<string, any>) => Promise<any>;
-  renderContent: (data: any, state: WidgetState) => React.ReactNode;
+  fetchData?: (filters?: Record<string, unknown>) => Promise<TData>; // Use generic for Promise
+  renderContent: (data: TData, state: WidgetState) => React.ReactNode; // Use generic for data prop
   renderFilters?: (
-    params: Record<string, any>,
-    onChange: (key: string, value: any) => void
+    params: Record<string, unknown>,
+    onChange: (key: string, value: unknown) => void
   ) => React.ReactNode;
   refreshInterval?: number | null; // in milliseconds
   className?: string;
 }
 
-const DashboardWidget: React.FC<DashboardWidgetProps> = ({
-  title,
-  widgetId,
-  initialState = 'collapsed',
-  collapsedHeight = "80px", // Adjusted for header + padding
-  expandedHeight = "320px",
-  minimizedDimensions = { width: "60px", height: "48px" }, // Adjusted for header height
-  fetchData,
-  renderContent,
-  renderFilters,
-  refreshInterval = null,
-  className = '',
-}) => {
+const DashboardWidget = <TData = unknown>(props: DashboardWidgetProps<TData>) => {
+  const {
+    title,
+    widgetId,
+    initialState = 'collapsed',
+    collapsedHeight = "80px",
+    expandedHeight = "320px",
+    minimizedDimensions = { width: "60px", height: "48px" },
+    fetchData,
+    renderContent,
+    renderFilters,
+    refreshInterval = null,
+    className = '',
+  } = props;
   const [state, setState] = useState<WidgetState>(initialState);
   const [previousState, setPreviousState] = useState<WidgetState>(initialState);
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<TData | null>(null); // Use generic for data state
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [filterParams, setFilterParams] = useState<Record<string, any>>({});
+  const [filterParams, setFilterParams] = useState<Record<string, unknown>>({}); // Use unknown for filter params
   const [isMounted, setIsMounted] = useState(false); // To prevent initial fetch in loading state
 
   // Check for reduced motion preference
@@ -67,7 +70,7 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
     ? { type: "tween", duration: 0.05 } // Use tween for layout if reduced motion
     : { type: "spring", stiffness: 300, damping: 30 }; // Spring physics for layout
 
-  const loadData = useCallback(async (filters?: Record<string, any>) => {
+  const loadData = useCallback(async (filters?: Record<string, unknown>) => { // Use unknown for filters
     if (!fetchData) return;
 
     setIsLoading(true);
@@ -83,9 +86,9 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
       setData(result);
       // Restore previous state or default to expanded if loaded successfully
       setState(previousState === 'loading' ? 'expanded' : previousState);
-    } catch (err: any) {
+    } catch (err: unknown) { // Use unknown for caught error
       console.error(`Error loading widget data (${widgetId}):`, err);
-      setError(err.message || 'Failed to load data');
+      setError(err instanceof Error ? err.message : 'Failed to load data');
       // Restore previous state on error
        setState(previousState === 'loading' ? 'collapsed' : previousState);
     } finally {
@@ -122,7 +125,7 @@ const DashboardWidget: React.FC<DashboardWidgetProps> = ({
    }, [state, isMounted, data, isLoading, error, fetchData]); // Add dependencies
 
 
-  const handleFilterChange = (key: string, value: any) => {
+  const handleFilterChange = (key: string, value: unknown) => { // Change 'any' to 'unknown'
     setFilterParams(prev => ({ ...prev, [key]: value }));
   };
 

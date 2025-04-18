@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+// NOTE: Next.js 15.3 introduces useLinkStatus for navigation loading state.
+// However, it is not currently available in this project's Next.js type definitions.
+// See: https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#uselinkstatus
 import {
   HomeIcon,
   VideoCameraIcon,
@@ -38,6 +41,9 @@ const MainNavigation: React.FC = () => {
     return pathname?.startsWith(href);
   };
 
+  // NOTE: Next.js 15.3 introduces useLinkStatus for navigation loading state.
+  // This project cannot use it yet due to missing type support.
+  // See: https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#uselinkstatus
   const renderNavLinks = (isMobile = false) => (
     navigationItems.map((item) => (
       <Link

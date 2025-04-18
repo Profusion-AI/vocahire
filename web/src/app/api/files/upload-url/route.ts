@@ -1,13 +1,9 @@
 import { NextResponse } from 'next/server';
 import { generateUploadUrl, validateFile } from '@/utils/s3';
 import { z } from 'zod';
-import {
-  withAuth,
-  withAuthValidation,
-  withRateLimit,
-  AuthenticatedRequest,
-  ValidationSchemas
-} from '@/middleware';
+import { withAuth, AuthenticatedRequest } from '@/middlewareUtils/auth';
+import { withAuthValidation } from '@/middlewareUtils/validation';
+import { withRateLimit } from '@/middlewareUtils/rateLimit';
 
 // Schema for upload URL request validation
 const uploadUrlSchema = z.object({
@@ -59,9 +55,13 @@ export const POST = withAuth(
             expiresAt: new Date(Date.now() + expires * 1000).toISOString(),
           }, { status: 200 });
           
-        } catch (error: any) {
+        } catch (error: unknown) {
           // Log the error (in a production environment, use proper logging)
-          console.error('Error generating upload URL:', error.message);
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error generating upload URL:', (error as { message: string }).message);
+          } else {
+            console.error('Error generating upload URL:', error);
+          }
           
           // Return a friendly error message to the client
           return NextResponse.json(
