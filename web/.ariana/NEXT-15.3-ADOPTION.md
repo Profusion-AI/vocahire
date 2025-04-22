@@ -1,0 +1,1 @@
+/Users/kylegreenwell/Documents/DevMaster/macOS/VocaHire/vocahire-coach/web/NEXT-15.3-ADOPTION.md

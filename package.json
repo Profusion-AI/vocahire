@@ -1,0 +1,19 @@
+{
+  "name": "vocahire-coach",
+  "version": "1.0.0",
+  "description": "vocahire coach project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Profusion-AI/vocahire.git"
+  },
+  "author": "Kyle Greenwell",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Profusion-AI/vocahire/issues"
+  },
+  "homepage": "https://github.com/Profusion-AI/vocahire#readme"
+}

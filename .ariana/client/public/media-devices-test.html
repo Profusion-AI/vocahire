@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaDevices API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .info {
+            background-color: #e2f0fb;
+            border-color: #b8daff;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0069d9;
+        }
+        #results {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>MediaDevices API Test</h1>
+    
+    <div class="info result">
+        <p><strong>Current URL:</strong> <span id="currentUrl"></span></p>
+        <p><strong>Protocol:</strong> <span id="protocol"></span></p>
+        <p><strong>Browser:</strong> <span id="browser"></span></p>
+    </div>
+    
+    <div>
+        <button id="checkApi">Check MediaDevices API</button>
+        <button id="requestPermission">Request Microphone Access</button>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        // Display environment info
+        document.getElementById('currentUrl').textContent = window.location.href;
+        document.getElementById('protocol').textContent = window.location.protocol;
+        document.getElementById('browser').textContent = navigator.userAgent;
+        
+        // Function to add result to the page
+        function addResult(message, isSuccess = true, isInfo = false) {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = isInfo ? 'info result' : (isSuccess ? 'success result' : 'error result');
+            resultDiv.textContent = message;
+            document.getElementById('results').prepend(resultDiv);
+        }
+        
+        // Check MediaDevices API
+        document.getElementById('checkApi').addEventListener('click', function() {
+            addResult('Navigator object: ' + (!!navigator), !!navigator, true);
+            addResult('MediaDevices object: ' + (!!navigator.mediaDevices), !!navigator.mediaDevices, true);
+            
+            if (navigator.mediaDevices) {
+                addResult('getUserMedia function: ' + (!!navigator.mediaDevices.getUserMedia), !!navigator.mediaDevices.getUserMedia, true);
+                addResult('MediaDevices API is available!', true);
+            } else {
+                addResult('MediaDevices API is NOT available!', false);
+                
+                // Check if we're in a secure context
+                if (window.isSecureContext) {
+                    addResult('Running in a secure context, but MediaDevices API is still not available.', false);
+                } else {
+                    addResult('NOT running in a secure context. MediaDevices API requires HTTPS or localhost.', false);
+                }
+            }
+        });
+        
+        // Request microphone access
+        document.getElementById('requestPermission').addEventListener('click', async function() {
+            try {
+                if (!navigator.mediaDevices) {
+                    throw new Error('MediaDevices API not available');
+                }
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                addResult('Microphone access granted!', true);
+                
+                // Stop all tracks to release the microphone
+                stream.getTracks().forEach(track => track.stop());
+            } catch (error) {
+                addResult('Error accessing microphone: ' + error.message, false);
+                console.error('Microphone access error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

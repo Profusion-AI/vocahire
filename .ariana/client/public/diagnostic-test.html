@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaDevices API Diagnostic Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .test-links {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .test-links a {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .test-links a:hover {
+            background-color: #0056b3;
+        }
+        .info {
+            background-color: #e2f0fb;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .protocol {
+            font-weight: bold;
+        }
+        #httpStatus, #httpsStatus {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MediaDevices API Diagnostic Test</h1>
+        
+        <div class="info">
+            <p>Current protocol: <span class="protocol" id="currentProtocol"></span></p>
+            <p>Secure context: <span id="secureContext"></span></p>
+            <p>This page tests the MediaDevices API in different contexts to diagnose issues with <code>navigator.mediaDevices.getUserMedia</code>.</p>
+        </div>
+        
+        <div class="test-links">
+            <a href="http://localhost:3000/diagnostic-test.html" target="_blank">Test via HTTP (localhost)</a>
+            <a href="https://localhost:3443/diagnostic-test.html" target="_blank">Test via HTTPS (localhost)</a>
+        </div>
+        
+        <div class="card">
+            <h2>Test Results</h2>
+            <p>HTTP access (localhost): <span id="httpStatus">Not tested</span></p>
+            <p>HTTPS access (localhost): <span id="httpsStatus">Not tested</span></p>
+            <p>LAN IP HTTP access: <span id="lanIpHttpStatus">Not tested</span></p>
+            <p>LAN IP HTTPS access: <span id="lanIpHttpsStatus">Not tested</span></p>
+        </div>
+        
+        <div class="card">
+            <h2>Instructions</h2>
+            <ol>
+                <li>Click on the test links above to open this page in different contexts.</li>
+                <li>In each context, observe if the MediaDevices API is available.</li>
+                <li>Try accessing this page using your LAN IP address instead of localhost:
+                    <ul>
+                        <li>HTTP: <code>http://YOUR_LAN_IP:3000/diagnostic-test.html</code></li>
+                        <li>HTTPS: <code>https://YOUR_LAN_IP:3443/diagnostic-test.html</code></li>
+                    </ul>
+                </li>
+                <li>Compare the results to identify when the API is available and when it's not.</li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- Include the diagnostic script -->
+    <script src="media-devices-check.js"></script>
+    
+    <script>
+        // Display current protocol and secure context status
+        document.getElementById('currentProtocol').textContent = window.location.protocol;
+        document.getElementById('secureContext').textContent = window.isSecureContext ? 'Yes' : 'No';
+        
+        // Function to update test status based on URL
+        function updateTestStatus() {
+            const url = window.location.href;
+            const protocol = window.location.protocol;
+            const hostname = window.location.hostname;
+            
+            // Determine which status to update
+            let statusElementId = '';
+            
+            if (hostname === 'localhost') {
+                if (protocol === 'http:') {
+                    statusElementId = 'httpStatus';
+                } else if (protocol === 'https:') {
+                    statusElementId = 'httpsStatus';
+                }
+            } else {
+                // Assume it's a LAN IP
+                if (protocol === 'http:') {
+                    statusElementId = 'lanIpHttpStatus';
+                } else if (protocol === 'https:') {
+                    statusElementId = 'lanIpHttpsStatus';
+                }
+            }
+            
+            // Update the status if we identified which one to update
+            if (statusElementId) {
+                const hasMediaDevices = !!(navigator && navigator.mediaDevices);
+                const hasGetUserMedia = !!(navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+                
+                const statusElement = document.getElementById(statusElementId);
+                if (hasMediaDevices && hasGetUserMedia) {
+                    statusElement.textContent = 'API Available ✓';
+                    statusElement.style.color = 'green';
+                } else {
+                    statusElement.textContent = 'API Not Available ✗';
+                    statusElement.style.color = 'red';
+                }
+            }
+        }
+        
+        // Update status when the page loads
+        window.addEventListener('DOMContentLoaded', updateTestStatus);
+    </script>
+</body>
+</html>

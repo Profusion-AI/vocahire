@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced MediaDevices API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .card {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .environment {
+            background-color: #f8f9fa;
+        }
+        .support {
+            background-color: #e2f0fb;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        .guidance {
+            background-color: #e9ecef;
+            border-left: 5px solid #6c757d;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0069d9;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        h1, h2, h3 {
+            color: #343a40;
+        }
+        .detail-row {
+            display: flex;
+            margin: 5px 0;
+        }
+        .detail-label {
+            font-weight: bold;
+            width: 200px;
+        }
+        .detail-value {
+            flex: 1;
+        }
+        #testResults {
+            margin-top: 20px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Enhanced MediaDevices API Test</h1>
+    
+    <div class="card environment" id="environmentInfo">
+        <h2>Environment Information</h2>
+        <div class="detail-row">
+            <div class="detail-label">URL:</div>
+            <div class="detail-value" id="currentUrl"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Protocol:</div>
+            <div class="detail-value" id="protocol"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Secure Context:</div>
+            <div class="detail-value" id="secureContext"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Browser:</div>
+            <div class="detail-value" id="browser"></div>
+        </div>
+    </div>
+    
+    <div class="card support" id="apiSupport">
+        <h2>API Support</h2>
+        <div class="detail-row">
+            <div class="detail-label">Navigator Object:</div>
+            <div class="detail-value" id="navigatorSupport"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">MediaDevices API:</div>
+            <div class="detail-value" id="mediaDevicesSupport"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">getUserMedia Method:</div>
+            <div class="detail-value" id="getUserMediaSupport"></div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label">Overall Status:</div>
+            <div class="detail-value" id="overallSupport"></div>
+        </div>
+    </div>
+    
+    <div class="card" id="actions">
+        <h2>Test Actions</h2>
+        <button id="checkSupport">Check API Support</button>
+        <button id="requestMicrophone" disabled>Request Microphone Access</button>
+    </div>
+    
+    <div id="testResults"></div>
+    
+    <div class="card guidance hidden" id="guidanceCard">
+        <h2>Guidance</h2>
+        <h3 id="guidanceTitle"></h3>
+        <ul id="guidanceInstructions"></ul>
+        <div id="guidanceLinks" class="hidden">
+            <h3>Helpful Resources</h3>
+            <ul id="linksList"></ul>
+        </div>
+    </div>
+    
+    <script>
+        // MediaDevices Helper Functions
+        function checkMediaDevicesSupport() {
+            const result = {
+                isSecureContext: window.isSecureContext,
+                hasNavigator: !!navigator,
+                hasMediaDevices: !!(navigator && navigator.mediaDevices),
+                hasGetUserMedia: !!(navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+                protocol: window.location.protocol,
+                userAgent: navigator.userAgent,
+            };
+            
+            result.isSupported = result.hasMediaDevices && result.hasGetUserMedia;
+            
+            // Determine likely reason if not supported
+            if (!result.isSupported) {
+                if (!result.isSecureContext && result.protocol !== 'https:' && result.protocol !== 'file:') {
+                    result.reason = 'NOT_SECURE_CONTEXT';
+                    result.message = 'MediaDevices API requires a secure context (HTTPS or localhost)';
+                } else if (result.hasNavigator && !result.hasMediaDevices) {
+                    result.reason = 'NO_MEDIA_DEVICES';
+                    result.message = 'MediaDevices API not available in this browser';
+                } else {
+                    result.reason = 'UNKNOWN';
+                    result.message = 'MediaDevices API not supported for an unknown reason';
+                }
+            }
+            
+            return result;
+        }
+
+        async function safeGetUserMedia(constraints = { audio: true }) {
+            // First check if the API is supported
+            const support = checkMediaDevicesSupport();
+            
+            if (!support.isSupported) {
+                console.error('MediaDevices API not supported:', support.message);
+                throw new Error(`MediaDevices API not supported: ${support.message}`);
+            }
+            
+            try {
+                // Request media access
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                return stream;
+            } catch (error) {
+                // Enhance error with more user-friendly information
+                let enhancedError;
+                
+                switch (error.name) {
+                    case 'NotAllowedError':
+                        enhancedError = new Error('Microphone access was denied. Please allow access in your browser settings.');
+                        break;
+                    case 'NotFoundError':
+                        enhancedError = new Error('No microphone found. Please connect a microphone and try again.');
+                        break;
+                    case 'NotReadableError':
+                        enhancedError = new Error('Could not access your microphone. It may be in use by another application.');
+                        break;
+                    case 'OverconstrainedError':
+                        enhancedError = new Error('The requested media settings cannot be satisfied by your current device.');
+                        break;
+                    case 'TypeError':
+                        enhancedError = new Error('Invalid constraints were provided to the getUserMedia function.');
+                        break;
+                    default:
+                        enhancedError = new Error(`Error accessing microphone: ${error.message || error.name || 'Unknown error'}`);
+                }
+                
+                // Preserve original error properties
+                enhancedError.originalError = error;
+                enhancedError.name = error.name;
+                
+                console.error('getUserMedia error:', enhancedError);
+                throw enhancedError;
+            }
+        }
+
+        function getMediaAccessGuidance(support) {
+            const guidance = {
+                title: '',
+                instructions: [],
+                links: []
+            };
+            
+            if (support.isSupported) {
+                guidance.title = 'Your browser supports microphone access';
+                guidance.instructions.push('Click "Allow" when prompted for microphone access');
+                return guidance;
+            }
+            
+            // Not supported - provide guidance based on the reason
+            if (support.reason === 'NOT_SECURE_CONTEXT') {
+                guidance.title = 'Secure connection required for microphone access';
+                guidance.instructions.push(
+                    'Your browser requires a secure connection (HTTPS) to access the microphone',
+                    'Try accessing this site using HTTPS instead of HTTP',
+                    'If using a LAN IP address (like 192.168.x.x), try using "localhost" instead'
+                );
+                guidance.links.push({
+                    text: 'Learn more about secure contexts',
+                    url: 'https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts'
+                });
+            } else if (support.reason === 'NO_MEDIA_DEVICES') {
+                const isSafari = /Safari/.test(support.userAgent) && !/Chrome/.test(support.userAgent);
+                
+                guidance.title = 'Browser microphone access not supported';
+                
+                if (isSafari) {
+                    guidance.instructions.push(
+                        'Safari requires HTTPS for microphone access',
+                        'Try using Chrome or Firefox instead',
+                        'Or access this site using HTTPS'
+                    );
+                } else {
+                    guidance.instructions.push(
+                        'Your browser does not support microphone access',
+                        'Try using a modern browser like Chrome, Firefox, or Edge'
+                    );
+                }
+            } else {
+                guidance.title = 'Browser microphone access issue';
+                guidance.instructions.push(
+                    'Your browser has an issue accessing the microphone',
+                    'Try using a different browser like Chrome or Firefox',
+                    'Make sure you\'re using the latest version of your browser'
+                );
+            }
+            
+            return guidance;
+        }
+
+        // UI Helper Functions
+        function addResultCard(title, message, type = 'info') {
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `card ${type}`;
+            
+            const titleEl = document.createElement('h3');
+            titleEl.textContent = title;
+            resultDiv.appendChild(titleEl);
+            
+            const messageEl = document.createElement('p');
+            messageEl.textContent = message;
+            resultDiv.appendChild(messageEl);
+            
+            document.getElementById('testResults').prepend(resultDiv);
+            return resultDiv;
+        }
+
+        function displayGuidance(support) {
+            const guidance = getMediaAccessGuidance(support);
+            const guidanceCard = document.getElementById('guidanceCard');
+            const guidanceTitle = document.getElementById('guidanceTitle');
+            const guidanceInstructions = document.getElementById('guidanceInstructions');
+            const guidanceLinks = document.getElementById('guidanceLinks');
+            const linksList = document.getElementById('linksList');
+            
+            // Clear previous guidance
+            guidanceTitle.textContent = '';
+            guidanceInstructions.innerHTML = '';
+            linksList.innerHTML = '';
+            
+            // Set new guidance
+            guidanceTitle.textContent = guidance.title;
+            
+            guidance.instructions.forEach(instruction => {
+                const li = document.createElement('li');
+                li.textContent = instruction;
+                guidanceInstructions.appendChild(li);
+            });
+            
+            if (guidance.links && guidance.links.length > 0) {
+                guidanceLinks.classList.remove('hidden');
+                
+                guidance.links.forEach(link => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.textContent = link.text;
+                    a.target = '_blank';
+                    li.appendChild(a);
+                    linksList.appendChild(li);
+                });
+            } else {
+                guidanceLinks.classList.add('hidden');
+            }
+            
+            guidanceCard.classList.remove('hidden');
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Display environment info
+            document.getElementById('currentUrl').textContent = window.location.href;
+            document.getElementById('protocol').textContent = window.location.protocol;
+            document.getElementById('secureContext').textContent = window.isSecureContext ? 'Yes' : 'No';
+            document.getElementById('browser').textContent = navigator.userAgent;
+            
+            // Check API support button
+            document.getElementById('checkSupport').addEventListener('click', function() {
+                const support = checkMediaDevicesSupport();
+                
+                // Update support info
+                document.getElementById('navigatorSupport').textContent = support.hasNavigator ? 'Available' : 'Not Available';
+                document.getElementById('mediaDevicesSupport').textContent = support.hasMediaDevices ? 'Available' : 'Not Available';
+                document.getElementById('getUserMediaSupport').textContent = support.hasGetUserMedia ? 'Available' : 'Not Available';
+                
+                const overallSupportEl = document.getElementById('overallSupport');
+                if (support.isSupported) {
+                    overallSupportEl.textContent = 'Fully Supported';
+                    overallSupportEl.style.color = '#28a745';
+                    document.getElementById('requestMicrophone').disabled = false;
+                    addResultCard('API Support Check', 'MediaDevices API is fully supported in this browser and context.', 'success');
+                } else {
+                    overallSupportEl.textContent = 'Not Supported';
+                    overallSupportEl.style.color = '#dc3545';
+                    document.getElementById('requestMicrophone').disabled = true;
+                    addResultCard('API Support Check', `MediaDevices API is not supported: ${support.message}`, 'error');
+                }
+                
+                // Display guidance
+                displayGuidance(support);
+            });
+            
+            // Request microphone button
+            document.getElementById('requestMicrophone').addEventListener('click', async function() {
+                try {
+                    const stream = await safeGetUserMedia({ audio: true });
+                    addResultCard('Microphone Access', 'Successfully accessed the microphone!', 'success');
+                    
+                    // Stop all tracks to release the microphone
+                    stream.getTracks().forEach(track => track.stop());
+                } catch (error) {
+                    addResultCard('Microphone Access Error', error.message, 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

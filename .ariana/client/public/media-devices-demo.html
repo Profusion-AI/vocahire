@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaDevices API Demo - Issue & Solution</title>
+    <style>
+        :root {
+            --primary-color: #4a6ee0;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark-color);
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        
+        h1 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            background-color: var(--light-color);
+            padding: 10px 15px;
+            margin: -20px -20px 15px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+        }
+        
+        .problem {
+            border-color: var(--danger-color);
+        }
+        
+        .problem .card-header {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .solution {
+            border-color: var(--success-color);
+        }
+        
+        .solution .card-header {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .info {
+            border-color: var(--info-color);
+        }
+        
+        .info .card-header {
+            background-color: var(--info-color);
+            color: white;
+        }
+        
+        pre, code {
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding: 2px 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        
+        pre {
+            padding: 15px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+        
+        button {
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        
+        button:hover {
+            background-color: #3a5bbf;
+        }
+        
+        button:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        .success-result {
+            background-color: rgba(40, 167, 69, 0.1);
+            border: 1px solid var(--success-color);
+        }
+        
+        .error-result {
+            background-color: rgba(220, 53, 69, 0.1);
+            border: 1px solid var(--danger-color);
+        }
+        
+        .warning-result {
+            background-color: rgba(255, 193, 7, 0.1);
+            border: 1px solid var(--warning-color);
+        }
+        
+        .info-result {
+            background-color: rgba(23, 162, 184, 0.1);
+            border: 1px solid var(--info-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--light-color);
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .environment-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .env-item {
+            padding: 8px 12px;
+            background-color: var(--light-color);
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .env-item span {
+            font-weight: normal;
+            margin-left: 5px;
+        }
+        
+        #mediaDevicesLog {
+            height: 200px;
+            overflow-y: auto;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            margin-top: 10px;
+        }
+        
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .log-info {
+            color: var(--info-color);
+        }
+        
+        .log-success {
+            color: var(--success-color);
+        }
+        
+        .log-error {
+            color: var(--danger-color);
+        }
+        
+        .log-warning {
+            color: var(--warning-color);
+        }
+    </style>
+</head>
+<body>
+    <h1>MediaDevices API Demo - Issue & Solution</h1>
+    
+    <div class="environment-info">
+        <div class="env-item">Protocol: <span id="protocol"></span></div>
+        <div class="env-item">Hostname: <span id="hostname"></span></div>
+        <div class="env-item">Secure Context: <span id="secureContext"></span></div>
+        <div class="env-item">Browser: <span id="browser"></span></div>
+    </div>
+    
+    <div class="card info">
+        <div class="card-header">About This Demo</div>
+        <p>This page demonstrates the issue with <code>navigator.mediaDevices.getUserMedia</code> being undefined in Safari when accessed via a LAN IP, and provides a solution with proper feature detection and error handling.</p>
+        <p>The issue occurs because Safari (and other modern browsers) require a secure context (HTTPS) for accessing sensitive browser APIs like the MediaDevices API. When accessing the application via a LAN IP over HTTP, the API is not available.</p>
+    </div>
+    
+    <div class="container">
+        <div class="card problem">
+            <div class="card-header">Problem: Direct API Access</div>
+            <p>This approach directly accesses the MediaDevices API without proper feature detection, causing errors when the API is not available:</p>
+            <pre><code>// Problematic code
+async function startRecording() {
+  try {
+    // Directly accessing the API without checking if it exists
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Use the stream...
+  } catch (err) {
+    console.error('Error:', err);
+  }
+}</code></pre>
+            
+            <button id="testProblemButton">Test Problem Approach</button>
+            <div id="problemResult" class="result"></div>
+        </div>
+        
+        <div class="card solution">
+            <div class="card-header">Solution: Proper Feature Detection</div>
+            <p>This approach properly checks for the existence of the API before trying to use it, and provides helpful error messages:</p>
+            <pre><code>// Improved code with feature detection
+async function startRecordingSafely() {
+  try {
+    // Check if we're in a secure context
+    if (!window.isSecureContext) {
+      throw new Error('Secure context required for MediaDevices API');
+    }
+    
+    // Check if the API exists
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error('MediaDevices API not available in this browser');
+    }
+    
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Use the stream...
+    return stream;
+  } catch (err) {
+    // Handle specific error types
+    if (err.name === 'NotAllowedError') {
+      console.error('Microphone access denied by user');
+    } else if (err.name === 'NotFoundError') {
+      console.error('No microphone found');
+    } else {
+      console.error('Error:', err.message);
+    }
+    throw err;
+  }
+}</code></pre>
+            
+            <button id="testSolutionButton">Test Solution Approach</button>
+            <div id="solutionResult" class="result"></div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">Browser Compatibility Table</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Browser</th>
+                    <th>HTTP (localhost)</th>
+                    <th>HTTP (LAN IP)</th>
+                    <th>HTTPS (localhost)</th>
+                    <th>HTTPS (LAN IP)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Chrome</td>
+                    <td>✅ Works</td>
+                    <td>❌ Blocked</td>
+                    <td>✅ Works</td>
+                    <td>✅ Works</td>
+                </tr>
+                <tr>
+                    <td>Firefox</td>
+                    <td>✅ Works</td>
+                    <td>❌ Blocked</td>
+                    <td>✅ Works</td>
+                    <td>✅ Works</td>
+                </tr>
+                <tr>
+                    <td>Safari</td>
+                    <td>✅ Works</td>
+                    <td>❌ Blocked</td>
+                    <td>✅ Works</td>
+                    <td>✅ Works</td>
+                </tr>
+                <tr>
+                    <td>Edge</td>
+                    <td>✅ Works</td>
+                    <td>❌ Blocked</td>
+                    <td>✅ Works</td>
+                    <td>✅ Works</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">Recommendations</div>
+        <h3>1. Always Use Feature Detection</h3>
+        <p>Always check if the API exists before trying to use it:</p>
+        <pre><code>if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  // API is available
+} else {
+  // API is not available
+}</code></pre>
+        
+        <h3>2. Serve Your Application Over HTTPS</h3>
+        <p>For production, always serve your application over HTTPS. For development, you can:</p>
+        <ul>
+            <li>Use localhost (which is considered a secure context even over HTTP)</li>
+            <li>Set up a local HTTPS server with self-signed certificates</li>
+            <li>Use tools like ngrok to create a temporary HTTPS tunnel</li>
+        </ul>
+        
+        <h3>3. Provide Clear User Feedback</h3>
+        <p>When the API is not available, provide clear guidance to users:</p>
+        <pre><code>function checkMediaDevicesSupport() {
+  const result = {
+    isSecureContext: window.isSecureContext,
+    hasNavigator: !!navigator,
+    hasMediaDevices: !!(navigator && navigator.mediaDevices),
+    hasGetUserMedia: !!(navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+    protocol: window.location.protocol,
+  };
+  
+  if (!result.isSecureContext) {
+    return "This browser requires HTTPS for microphone access. Please use HTTPS or localhost.";
+  }
+  
+  if (!result.hasMediaDevices) {
+    return "MediaDevices API is not available in this browser. Please try a different browser.";
+  }
+  
+  return "Ready to access microphone.";
+}</code></pre>
+        
+        <h3>4. Handle Specific Error Types</h3>
+        <p>Different errors require different handling:</p>
+        <ul>
+            <li><code>NotAllowedError</code>: User denied permission</li>
+            <li><code>NotFoundError</code>: No microphone available</li>
+            <li><code>NotReadableError</code>: Microphone is in use by another application</li>
+            <li><code>OverconstrainedError</code>: Constraints cannot be satisfied</li>
+            <li><code>TypeError</code>: Invalid constraints</li>
+        </ul>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">Live MediaDevices API Test</div>
+        <button id="checkApiButton">Check MediaDevices API</button>
+        <button id="requestMicrophoneButton">Request Microphone Access</button>
+        <div id="mediaDevicesLog"></div>
+    </div>
+    
+    <script>
+        // Display environment information
+        document.getElementById('protocol').textContent = window.location.protocol;
+        document.getElementById('hostname').textContent = window.location.hostname;
+        document.getElementById('secureContext').textContent = window.isSecureContext ? 'Yes' : 'No';
+        document.getElementById('browser').textContent = navigator.userAgent;
+        
+        // Log function for the MediaDevices API test
+        function logMessage(message, type = 'info') {
+            const logElement = document.getElementById('mediaDevicesLog');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = message;
+            logElement.appendChild(logEntry);
+            logElement.scrollTop = logElement.scrollHeight;
+            console.log(`[${type}] ${message}`);
+        }
+        
+        // Problem approach - Direct API access without feature detection
+        document.getElementById('testProblemButton').addEventListener('click', async function() {
+            const resultElement = document.getElementById('problemResult');
+            resultElement.className = 'result';
+            resultElement.textContent = '';
+            
+            try {
+                // Directly accessing the API without checking if it exists
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // If we get here, it worked
+                resultElement.className = 'result success-result';
+                resultElement.textContent = 'Success! Microphone access granted.';
+                
+                // Stop the stream
+                stream.getTracks().forEach(track => track.stop());
+            } catch (err) {
+                // Handle error
+                resultElement.className = 'result error-result';
+                
+                if (err.name === 'TypeError' && err.message.includes('undefined')) {
+                    resultElement.textContent = 'Error: navigator.mediaDevices is undefined. This API requires a secure context (HTTPS) or localhost.';
+                } else {
+                    resultElement.textContent = `Error: ${err.name} - ${err.message}`;
+                }
+            }
+        });
+        
+        // Solution approach - With proper feature detection
+        document.getElementById('testSolutionButton').addEventListener('click', async function() {
+            const resultElement = document.getElementById('solutionResult');
+            resultElement.className = 'result';
+            resultElement.textContent = '';
+            
+            try {
+                // Check if we're in a secure context
+                if (!window.isSecureContext) {
+                    throw new Error('Secure context required for MediaDevices API. Use HTTPS or localhost.');
+                }
+                
+                // Check if the API exists
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('MediaDevices API not available in this browser or context.');
+                }
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                // If we get here, it worked
+                resultElement.className = 'result success-result';
+                resultElement.textContent = 'Success! Microphone access granted.';
+                
+                // Stop the stream
+                stream.getTracks().forEach(track => track.stop());
+            } catch (err) {
+                // Handle specific error types
+                resultElement.className = 'result error-result';
+                
+                if (err.name === 'NotAllowedError') {
+                    resultElement.textContent = 'Error: Microphone access denied by user.';
+                } else if (err.name === 'NotFoundError') {
+                    resultElement.textContent = 'Error: No microphone found.';
+                } else if (err.name === 'NotReadableError') {
+                    resultElement.textContent = 'Error: Microphone is in use by another application.';
+                } else {
+                    resultElement.textContent = `Error: ${err.message}`;
+                }
+            }
+        });
+        
+        // Check MediaDevices API button
+        document.getElementById('checkApiButton').addEventListener('click', function() {
+            logMessage('Checking MediaDevices API...', 'info');
+            
+            // Check secure context
+            logMessage(`Secure Context: ${window.isSecureContext ? 'Yes' : 'No'}`, window.isSecureContext ? 'success' : 'warning');
+            
+            // Check navigator object
+            if (!navigator) {
+                logMessage('Navigator object is not available!', 'error');
+                return;
+            }
+            logMessage('Navigator object: Available ✓', 'success');
+            
+            // Check mediaDevices object
+            if (!navigator.mediaDevices) {
+                logMessage('MediaDevices API is NOT available!', 'error');
+                if (!window.isSecureContext) {
+                    logMessage('Reason: Not in a secure context (needs HTTPS)', 'warning');
+                } else {
+                    logMessage('Reason: Browser does not support MediaDevices API', 'warning');
+                }
+                return;
+            }
+            logMessage('MediaDevices object: Available ✓', 'success');
+            
+            // Check getUserMedia method
+            if (!navigator.mediaDevices.getUserMedia) {
+                logMessage('getUserMedia method is NOT available!', 'error');
+                return;
+            }
+            logMessage('getUserMedia method: Available ✓', 'success');
+            
+            // Log all available methods on mediaDevices
+            logMessage('Available MediaDevices methods:', 'info');
+            Object.getOwnPropertyNames(Object.getPrototypeOf(navigator.mediaDevices))
+                .filter(method => method !== 'constructor')
+                .forEach(method => {
+                    logMessage(`- ${method}`, 'info');
+                });
+        });
+        
+        // Request Microphone Access button
+        document.getElementById('requestMicrophoneButton').addEventListener('click', async function() {
+            logMessage('Requesting microphone access...', 'info');
+            
+            try {
+                // Check if we're in a secure context
+                if (!window.isSecureContext) {
+                    throw new Error('Secure context required for MediaDevices API');
+                }
+                
+                // Check if the API exists
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('MediaDevices API not available in this browser');
+                }
+                
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                logMessage('Microphone access granted! ✓', 'success');
+                
+                // Log track information
+                const tracks = stream.getAudioTracks();
+                logMessage(`Audio tracks: ${tracks.length}`, 'info');
+                tracks.forEach((track, i) => {
+                    logMessage(`Track ${i+1}: ${track.label} (${track.enabled ? 'enabled' : 'disabled'})`, 'info');
+                });
+                
+                // Stop all tracks
+                tracks.forEach(track => track.stop());
+                logMessage('Microphone released.', 'info');
+            } catch (error) {
+                if (error.name === 'NotAllowedError') {
+                    logMessage('Error: Microphone access denied by user.', 'error');
+                } else if (error.name === 'NotFoundError') {
+                    logMessage('Error: No microphone found.', 'error');
+                } else if (error.name === 'NotReadableError') {
+                    logMessage('Error: Microphone is in use by another application.', 'error');
+                } else if (error.name === 'TypeError' && error.message.includes('undefined')) {
+                    logMessage('Error: navigator.mediaDevices is undefined. This API requires a secure context (HTTPS) or localhost.', 'error');
+                } else {
+                    logMessage(`Error accessing microphone: ${error.name} - ${error.message}`, 'error');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
