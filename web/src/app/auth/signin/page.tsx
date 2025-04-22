@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useState } from 'react';
@@ -143,3 +144,15 @@ export default function SignIn() {
     </div>
   );
 }
+=======
+import { Suspense } from "react";
+import SignInInner from "./SignInInner";
+
+export default function SignInPage() {
+  return (
+    <Suspense>
+      <SignInInner />
+    </Suspense>
+  );
+}
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

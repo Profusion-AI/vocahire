@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 import React from 'react';
 import Button from '@/components/ui/Button'; // Adjust path as needed
 import Input from '@/components/ui/Input'; // Adjust path as needed
 import Select from '@/components/ui/Select'; // Adjust path as needed
+=======
+"use client";
+import React from 'react';
+import Button from '../../components/ui/Button'; // Adjust path as needed
+import Input from '../../components/ui/Input'; // Adjust path as needed
+import Select from '../../components/ui/Select'; // Adjust path as needed
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 const InterviewStudioPage: React.FC = () => {
   // Example options for select dropdown
@@ -51,4 +59,8 @@ const InterviewStudioPage: React.FC = () => {
   );
 };
 
+<<<<<<< HEAD
 export default InterviewStudioPage;
+=======
+export default InterviewStudioPage;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

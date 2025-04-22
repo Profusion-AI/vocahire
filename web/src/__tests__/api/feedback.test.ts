@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+=======
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
+// Diagnostic log for polyfill presence
+ 
+console.log('[DIAG] typeof global.Request:', typeof global.Request, '| typeof global.Response:', typeof global.Response);
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 import { NextRequest, NextResponse } from 'next/server';
 import { SubscriptionTier } from '@/types/feedback';
 

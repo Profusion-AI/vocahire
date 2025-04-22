@@ -41,7 +41,11 @@ export async function validateRequest<T>(
 ): Promise<ValidationResult<T>> {
   try {
     const mergedOptions = { ...defaultOptions, ...options };
+<<<<<<< HEAD
     let dataToValidate: any;
+=======
+    let dataToValidate: unknown;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
     // Extract data based on source
     switch (mergedOptions.source) {
@@ -49,7 +53,12 @@ export async function validateRequest<T>(
         // For JSON body, parse the request
         try {
           dataToValidate = await req.json();
+<<<<<<< HEAD
         } catch (error) {
+=======
+        } catch {
+          // intentionally ignore error variable to avoid unused var lint
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
           return {
             success: false,
             error: NextResponse.json(
@@ -100,8 +109,13 @@ export async function validateRequest<T>(
       success: true,
       data: parseResult.data
     };
+<<<<<<< HEAD
   } catch (error: any) {
     console.error('Validation error:', error.message);
+=======
+  } catch (error) {
+    console.error('Validation error:', (error as Error).message);
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     
     return {
       success: false,
@@ -123,8 +137,14 @@ export function withValidation<T>(
   schema: z.ZodType<T>,
   options: ValidationOptions = defaultOptions
 ) {
+<<<<<<< HEAD
   return function(handler: (req: NextRequest, data: T, ...args: any[]) => Promise<NextResponse>) {
     return async function(req: NextRequest, ...args: any[]): Promise<NextResponse> {
+=======
+  return function(handler: (req: NextRequest, data: T, ...args: unknown[]) => Promise<NextResponse>) {
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+    return async function(req: NextRequest, ...args: unknown[]): Promise<NextResponse> {
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
       // Validate the request
       const validationResult = await validateRequest(req, schema, options);
       
@@ -148,8 +168,14 @@ export function withAuthValidation<T>(
   schema: z.ZodType<T>,
   options: ValidationOptions = defaultOptions
 ) {
+<<<<<<< HEAD
   return function(handler: (req: AuthenticatedRequest, data: T, ...args: any[]) => Promise<NextResponse>) {
     return async function(req: AuthenticatedRequest, ...args: any[]): Promise<NextResponse> {
+=======
+  return function(handler: (req: AuthenticatedRequest, data: T, ...args: unknown[]) => Promise<NextResponse>) {
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+    return async function(req: AuthenticatedRequest, ...args: unknown[]): Promise<NextResponse> {
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
       // Validate the request
       const validationResult = await validateRequest(req, schema, options);
       

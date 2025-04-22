@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+<<<<<<< HEAD
+=======
+.ariana/
+.traces/
+.ariana_saved_traces/
+.vault_secret_key
+
+# Sentry Config File
+.env.sentry-build-plugin
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

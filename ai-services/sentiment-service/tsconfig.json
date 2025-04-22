@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+<<<<<<< HEAD
     "target": "ES2020",
     "module": "commonjs",
     "lib": ["es2020", "dom"],
@@ -13,4 +14,23 @@
   },
   "include": ["src/**/*", "../shared/**/*"],
   "exclude": ["node_modules", "**/*.spec.ts"]
+=======
+    "target": "es6",
+    "module": "commonjs",
+    "outDir": "dist",
+    "rootDir": "..",
+    "rootDirs": [
+      "src",
+      "../shared"
+    ],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src/**/*",
+    "../shared/**/*"
+  ]
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 }

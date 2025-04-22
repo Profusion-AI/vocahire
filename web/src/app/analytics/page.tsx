@@ -1,4 +1,5 @@
 import React from 'react';
+<<<<<<< HEAD
 import DashboardWidget from '@/components/ui/DashboardWidget'; // Adjust path as needed
 
 // Example fetch function for analytics data
@@ -56,12 +57,16 @@ const renderAnalyticsContent = (data: any, state: string) => {
   );
 };
 
+=======
+import AnalyticsWidget from '../../components/ui/AnalyticsWidget';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 const AnalyticsPage: React.FC = () => {
   return (
     <div className="p-4 md:p-6 space-y-6">
       <h1 className="text-2xl font-semibold text-gray-900">Analytics</h1>
 
+<<<<<<< HEAD
        <DashboardWidget
             title="Performance Summary"
             widgetId="performance-summary"
@@ -71,6 +76,9 @@ const AnalyticsPage: React.FC = () => {
             initialState="expanded"
             expandedHeight="400px" // Example taller height for analytics
        />
+=======
+      <AnalyticsWidget />
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
       {/* Placeholder for other analytics content */}
       <div className="bg-white p-6 rounded-lg shadow">
@@ -81,4 +89,8 @@ const AnalyticsPage: React.FC = () => {
   );
 };
 
+<<<<<<< HEAD
 export default AnalyticsPage;
+=======
+export default AnalyticsPage;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

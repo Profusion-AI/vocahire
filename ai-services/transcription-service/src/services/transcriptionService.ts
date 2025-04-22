@@ -1,4 +1,5 @@
 import axios from 'axios';
+<<<<<<< HEAD
 import { JobStatus } from '../../../shared/types/common';
 import { 
   TranscriptionJobRequest, 
@@ -6,6 +7,15 @@ import {
   WordTiming, 
   PacingInfo 
 } from '../../../shared/types/transcription';
+=======
+import { JobStatus } from '@shared/common';
+import {
+  TranscriptionJobRequest,
+  TranscriptionResult,
+  WordTiming,
+  PacingInfo
+} from '@shared/transcription';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // In-memory storage for job data (would be a database in production)
 interface JobStorage {

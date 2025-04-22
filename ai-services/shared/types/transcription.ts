@@ -77,4 +77,9 @@ export interface TranscriptionWebhookPayload {
   pacing?: PacingInfo;
   error?: string;
   timestamp: number;
+<<<<<<< HEAD
 }
+=======
+}
+export type { WordTiming, PauseTiming }; // Use export type for isolatedModules compatibility
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

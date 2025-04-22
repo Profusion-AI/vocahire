@@ -1,4 +1,5 @@
 import React from 'react';
+<<<<<<< HEAD
 import DashboardWidget from '@/components/ui/DashboardWidget'; // Adjust path as needed
 
 // Example fetch function (replace with your actual API call)
@@ -75,12 +76,16 @@ const renderExampleFilters = (params: Record<string, any>, onChange: (key: strin
   </div>
 );
 
+=======
+import DashboardWidgetWrapper from '../../components/ui/DashboardWidgetWrapper';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 const DashboardPage: React.FC = () => {
   return (
     <div className="p-4 md:p-6 space-y-6">
       <h1 className="text-2xl font-semibold text-gray-900">Dashboard</h1>
 
+<<<<<<< HEAD
       {/* Example Usage of DashboardWidget */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
          <DashboardWidget
@@ -107,6 +112,9 @@ const DashboardPage: React.FC = () => {
          />
          {/* Add more widgets as needed */}
       </div>
+=======
+      <DashboardWidgetWrapper />
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
       {/* Placeholder for other dashboard content */}
       <div className="bg-white p-6 rounded-lg shadow">
@@ -117,4 +125,8 @@ const DashboardPage: React.FC = () => {
   );
 };
 
+<<<<<<< HEAD
 export default DashboardPage;
+=======
+export default DashboardPage;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

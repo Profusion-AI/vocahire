@@ -2,8 +2,13 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+<<<<<<< HEAD
 import { InterviewSession, InterviewType, SessionStatus } from '@/types/session';
 import { SessionFeedback } from '@/types/feedback';
+=======
+import { InterviewSession, InterviewType, SessionStatus } from '../types/session';
+import { SessionFeedback } from '../types/feedback';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // Define a badge component for displaying session status
 const StatusBadge = ({ status }: { status: SessionStatus }) => {

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useRef, useEffect, useState, useCallback } from 'react';
@@ -347,3 +348,28 @@ export default function AudioVisualizer({
     </div>
   );
 }
+=======
+import React from "react";
+
+export interface AudioVisualizerProps {
+  isActive: boolean;
+  width: number;
+  height: number;
+  className?: string;
+  isRecording: boolean;
+  onAudioData?: (data: number[]) => void;
+  backgroundColor?: string;
+  barColor?: string;
+  showRecordingIndicator?: boolean;
+}
+
+const AudioVisualizer: React.FC<AudioVisualizerProps> = () => {
+  return (
+    <div>
+      Audio Visualizer Placeholder
+    </div>
+  );
+};
+
+export default AudioVisualizer;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

@@ -1,0 +1,201 @@
+# version: '3.8'  # Removed as per Compose v2 best practices
+
+services:
+  coaching-service:
+    build:
+      context: ./ai-services/coaching-service-v2
+    env_file:
+      - ./.env
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./ai-services/coaching-service-v2:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - API_KEY=${API_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - DATABASE_URL=${DATABASE_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+  sentiment-service:
+    build:
+      # Set build context to project root so Docker can access shared/types
+      context: .
+      dockerfile: ai-services/sentiment-service/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./ai-services/sentiment-service:/app/ai-services/sentiment-service
+      - /app/ai-services/sentiment-service/node_modules
+    environment:
+      - NODE_ENV=development
+      - API_KEY=${API_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - DATABASE_URL=${DATABASE_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+  analytics-service:
+    build:
+      context: ./ai-services/analytics-service
+    env_file:
+      - ./.env
+    ports:
+      - "3003:3003"
+    volumes:
+      - ./ai-services/analytics-service:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - API_KEY=${API_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+  transcription-service:
+    build:
+      # Set build context to project root so Docker can access shared/types
+      context: .
+      dockerfile: ai-services/transcription-service/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "3004:3004"
+    volumes:
+      - ./ai-services/transcription-service:/app/ai-services/transcription-service
+      - /app/ai-services/transcription-service/node_modules
+      - transcription-data:/app/ai-services/transcription-service/data
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+  streaming-server:
+    build:
+      context: ./streaming-server
+    env_file:
+      - ./.env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./streaming-server:/app
+      - /app/node_modules
+      - streaming-logs:/app/logs
+    environment:
+      - NODE_ENV=development
+      - WEBSOCKET_URL=ws://streaming-server:8080
+      - API_URL=http://server:5000
+    networks:
+      - vocahire-network
+
+  client:
+    build:
+      context: ./client
+    env_file:
+      - ./.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - REACT_APP_API_URL=http://server:5000
+    networks:
+      - vocahire-network
+
+  web:
+    build:
+      context: ./web
+    env_file:
+      - ./.env
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://server:5000
+    networks:
+      - vocahire-network
+
+  server:
+    build:
+      context: ./server
+    env_file:
+      - ./.env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./server:/app
+      - /app/node_modules
+      - server-logs:/app/logs
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - API_KEY=${API_KEY}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+  db:
+    image: postgres:14-alpine
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    networks:
+      - vocahire-network
+    restart: unless-stopped
+
+  voice-agents-integration:
+    build:
+      context: ./ai-services/voice-agents-integration
+    env_file:
+      - ./.env
+    ports:
+      - "3005:3005"
+    volumes:
+      - ./ai-services/voice-agents-integration:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - API_KEY=${API_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+    networks:
+      - vocahire-network
+    depends_on:
+      - db
+
+networks:
+  vocahire-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  transcription-data:
+  streaming-logs:
+  server-logs:

@@ -10,6 +10,10 @@ const customJestConfig = {
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   testEnvironment: 'jest-environment-jsdom',
   moduleNameMapper: {
+<<<<<<< HEAD
+=======
+    '^@/middleware/(.*)$': '<rootDir>/src/middlewareUtils/$1',
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   testMatch: [
@@ -30,4 +34,8 @@ const customJestConfig = {
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+<<<<<<< HEAD
 module.exports = createJestConfig(customJestConfig);
+=======
+module.exports = createJestConfig(customJestConfig);
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

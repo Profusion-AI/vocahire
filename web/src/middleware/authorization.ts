@@ -108,11 +108,22 @@ export function authorizeResourceAccess(
  * @param requiredLevel The level of ownership required
  * @returns A handler wrapper that checks resource ownership
  */
+<<<<<<< HEAD
 export function withResourceOwnership<T extends (...args: any[]) => Promise<NextResponse>>(
   resourceGetter: (req: AuthenticatedRequest, ...args: any[]) => Promise<OwnedResource | null>,
   requiredLevel: OwnershipLevel = OwnershipLevel.OWN
 ) {
   return function(handler: (req: AuthenticatedRequest, ...args: any[]) => Promise<NextResponse>) {
+=======
+export function withResourceOwnership(
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  resourceGetter: (req: AuthenticatedRequest, ...args: any[]) => Promise<OwnedResource | null>,
+  requiredLevel: OwnershipLevel = OwnershipLevel.OWN
+) {
+  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  return function(handler: (req: AuthenticatedRequest, ...args: any[]) => Promise<NextResponse>) {
+    /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     return async function(req: AuthenticatedRequest, ...args: any[]): Promise<NextResponse> {
       try {
         // Get the resource
@@ -126,8 +137,13 @@ export function withResourceOwnership<T extends (...args: any[]) => Promise<Next
         
         // Execute the original handler
         return handler(req, ...args);
+<<<<<<< HEAD
       } catch (error: any) {
         console.error('Authorization error:', error.message);
+=======
+      } catch (error) {
+        console.error('Authorization error:', (error as Error).message);
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
         
         return NextResponse.json(
           { message: 'Error checking resource authorization' },

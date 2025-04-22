@@ -1,8 +1,17 @@
+<<<<<<< HEAD
 import React from 'react';
 import Input from '@/components/ui/Input'; // Adjust path as needed
 import Select from '@/components/ui/Select'; // Adjust path as needed
 import Checkbox from '@/components/ui/Checkbox'; // Adjust path as needed
 import Button from '@/components/ui/Button'; // Adjust path as needed
+=======
+"use client";
+import React from 'react';
+import Input from '../../components/ui/Input';
+import Select from '../../components/ui/Select';
+import Checkbox from '../../components/ui/Checkbox';
+import Button from '../../components/ui/Button';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 const SettingsPage: React.FC = () => {
   // Example options
@@ -49,6 +58,29 @@ const SettingsPage: React.FC = () => {
             value={'light'} // Example default
             onChange={(value) => console.log('Theme pref:', value)}
          />
+<<<<<<< HEAD
+=======
+<div className="bg-white p-6 rounded-lg shadow space-y-6">
+  <h2 className="text-lg font-medium text-gray-900 border-b pb-3 mb-4">Privacy & Consent</h2>
+  <Checkbox
+    label="Allow analytics collection (for improving the interview experience)"
+    checked={typeof window !== 'undefined' ? localStorage.getItem('vh_analytics_optin') === 'true' : false}
+    onChange={(checked) => {
+      localStorage.setItem('vh_analytics_optin', String(checked));
+    }}
+  />
+  <Checkbox
+    label="Allow feedback collection (for product improvement)"
+    checked={typeof window !== 'undefined' ? localStorage.getItem('vh_feedback_optin') === 'true' : false}
+    onChange={(checked) => {
+      localStorage.setItem('vh_feedback_optin', String(checked));
+    }}
+  />
+  <div className="text-xs text-gray-500 mt-2">
+    You can change your consent preferences at any time. Only non-sensitive, necessary data is collected, and only during the interview flow.
+  </div>
+</div>
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
       </div>
 
        <div className="flex justify-end pt-4">
@@ -58,4 +90,8 @@ const SettingsPage: React.FC = () => {
   );
 };
 
+<<<<<<< HEAD
 export default SettingsPage;
+=======
+export default SettingsPage;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

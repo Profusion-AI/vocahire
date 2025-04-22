@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 import { SessionFeedback, SubscriptionTier, FeedbackScore, FeedbackPoint } from '../types/feedback';
 
 // Mock feedback data

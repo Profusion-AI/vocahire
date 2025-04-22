@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+<<<<<<< HEAD
 import { withAuth, AuthenticatedRequest } from '@/middleware/auth';
 import { withRateLimit } from '@/middleware/rateLimit';
+=======
+import { withAuth, AuthenticatedRequest } from '@/middlewareUtils/auth';
+import { withRateLimit } from '@/middlewareUtils/rateLimit';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // Import types from the shared types
 import {
@@ -288,6 +293,7 @@ function generateComprehensiveFeedback(
   };
 }
 
+<<<<<<< HEAD
 // GET handler - Retrieve feedback for a specific session
 export const GET = withAuth(
   withRateLimit({ maxRequests: 10, windowMs: 60 * 1000 })(
@@ -348,3 +354,130 @@ export const GET = withAuth(
     }
   )
 );
+=======
+// Define the core GET handler logic
+const getHandler = async (req: AuthenticatedRequest) => {
+  try {
+    // Get session ID from URL params
+    const url = new URL(req.url);
+    const sessionId = url.pathname.split('/').pop();
+    
+    if (!sessionId) {
+      return NextResponse.json(
+        { message: 'Session ID is required' },
+        { status: 400 }
+      );
+    }
+    
+    // Get the user ID from the authenticated request
+    const userId = req.user!.email;
+    
+    // Fetch data from all required services
+    try {
+      // In a real implementation, these would be parallel requests to microservices
+      const [transcription, analytics, sentiment, userTier] = await Promise.all([
+        getTranscriptionData(sessionId),
+        getAnalyticsData(sessionId),
+        getSentimentData(sessionId),
+        getUserSubscriptionTier(userId)
+      ]);
+      
+      // Generate comprehensive feedback from the service data
+      const feedback = generateComprehensiveFeedback(transcription, analytics, sentiment);
+      
+      // Apply tier-based masking
+      const maskedFeedback = applyTierBasedMasking(feedback, userTier);
+      
+      // Return the feedback with a 200 OK status
+      return NextResponse.json(maskedFeedback, { status: 200 });
+      
+    } catch (serviceError: unknown) {
+      if (serviceError && typeof serviceError === "object" && "message" in serviceError) {
+        console.error('Error fetching service data:', (serviceError as { message: string }).message);
+      } else {
+        console.error('Error fetching service data:', serviceError);
+      }
+      
+      return NextResponse.json(
+        { message: 'Failed to retrieve feedback data from services.' },
+        { status: 502 }
+      );
+    }
+    
+  } catch (error: unknown) {
+    // Log the error (in a production environment, use proper logging)
+    if (error && typeof error === "object" && "message" in error) {
+      console.error('Error retrieving feedback:', (error as { message: string }).message);
+    } else {
+      console.error('Error retrieving feedback:', error);
+    }
+    
+    // Return a friendly error message to the client
+    return NextResponse.json(
+      { message: 'Failed to retrieve feedback. Please try again later.' },
+      { status: 500 }
+    );
+  }
+};
+
+// Apply rate limiting middleware
+const rateLimitedGetHandler = withRateLimit({ maxRequests: 10, windowMs: 60 * 1000 })(getHandler);
+
+// Apply authentication middleware and export
+export const GET = withAuth(rateLimitedGetHandler);
+
+// Define the core POST handler logic
+const postHandler = async (req: AuthenticatedRequest) => {
+  try {
+    // Get session ID from URL params
+    const url = new URL(req.url);
+    const sessionId = url.pathname.split('/').pop();
+    if (!sessionId) {
+      return NextResponse.json(
+        { message: 'Session ID is required' },
+        { status: 400 }
+      );
+    }
+    // Parse and validate request body
+    const body = await req.json();
+    const FeedbackSchema = z.object({
+      rating: z.number().min(1).max(5),
+      text: z.string().max(1000),
+    });
+    const parsed = FeedbackSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { message: 'Invalid feedback data', errors: parsed.error.errors },
+        { status: 400 }
+      );
+    }
+    // Store feedback (mock: in production, store in DB or send to analytics service)
+    // Only store non-sensitive, necessary data
+    // For demo, just log it
+    console.log('[Feedback][POST] User feedback submitted:', {
+      sessionId,
+      user: req.user?.email,
+      rating: parsed.data.rating,
+      text: parsed.data.text,
+    });
+    // Respond success
+    return NextResponse.json({ success: true }, { status: 200 });
+  } catch (error: unknown) {
+    if (error && typeof error === "object" && "message" in error) {
+      console.error('[Feedback][POST] Error submitting feedback:', (error as { message: string }).message);
+    } else {
+      console.error('[Feedback][POST] Error submitting feedback:', error);
+    }
+    return NextResponse.json(
+      { message: 'Failed to submit feedback. Please try again later.' },
+      { status: 500 }
+    );
+  }
+};
+
+// Apply rate limiting middleware
+const rateLimitedPostHandler = withRateLimit({ maxRequests: 5, windowMs: 60 * 1000 })(postHandler);
+
+// Apply authentication middleware and export
+export const POST = withAuth(rateLimitedPostHandler);
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

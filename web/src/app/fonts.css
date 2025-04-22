@@ -1,0 +1,16 @@
+/* Font definitions for locally hosted Domine fonts */
+@font-face {
+  font-family: 'Domine';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/domine/Domine-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Domine';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/domine/Domine-Bold.ttf') format('truetype');
+}

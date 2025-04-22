@@ -1,14 +1,23 @@
 import { NextResponse } from 'next/server';
+<<<<<<< HEAD
 import { getUserFiles, createFile, type FileMetadata } from '@/utils/db';
+=======
+import { getUserFiles, createFile } from '@/utils/db';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 import { z } from 'zod';
 import {
   withAuth,
   withAuthValidation,
   withRateLimit,
   AuthenticatedRequest,
+<<<<<<< HEAD
   ValidationSchemas,
   RateLimiters
 } from '@/middleware';
+=======
+  ValidationSchemas
+} from '@/middlewareUtils';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // Define the response interface to match what the frontend expects
 interface FileResponse {
@@ -70,9 +79,19 @@ export const GET = withAuth(
 
           // Return the files with a 200 OK status
           return NextResponse.json(formattedFiles, { status: 200 });
+<<<<<<< HEAD
         } catch (error: any) {
           // Log the error (in a production environment, use proper logging)
           console.error('Error retrieving files:', error.message);
+=======
+        } catch (error: unknown) {
+          // Log the error (in a production environment, use proper logging)
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error retrieving files:', (error as { message: string }).message);
+          } else {
+            console.error('Error retrieving files:', error);
+          }
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
           
           // Return a friendly error message to the client
           return NextResponse.json(
@@ -119,9 +138,19 @@ export const POST = withAuth(
 
           // Return the newly created file metadata with a 201 Created status
           return NextResponse.json(formattedFile, { status: 201 });
+<<<<<<< HEAD
         } catch (error: any) {
           // Log the error (in a production environment, use proper logging)
           console.error('Error creating file metadata:', error.message);
+=======
+        } catch (error: unknown) {
+          // Log the error (in a production environment, use proper logging)
+          if (error && typeof error === "object" && "message" in error) {
+            console.error('Error creating file metadata:', (error as { message: string }).message);
+          } else {
+            console.error('Error creating file metadata:', error);
+          }
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
           
           // Return a friendly error message to the client
           return NextResponse.json(

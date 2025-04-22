@@ -11,7 +11,10 @@
 
 import fs from 'fs';
 import path from 'path';
+<<<<<<< HEAD
 import { parse } from '@typescript-eslint/typescript-estree';
+=======
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // API routes directory
 const API_DIR = path.join(process.cwd(), 'src/app/api');

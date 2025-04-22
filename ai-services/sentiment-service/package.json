@@ -10,6 +10,10 @@
     "test": "jest"
   },
   "dependencies": {
+<<<<<<< HEAD
+=======
+    "axios": "^1.7.2",
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     "cors": "^2.8.5",
     "dotenv": "^16.0.3",
     "express": "^4.18.2",

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth/next';
+<<<<<<< HEAD
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
@@ -7,6 +8,16 @@ import { InterviewSession, InterviewType, SessionStatus } from '@/types/session'
 
 // In-memory storage for sessions (would be replaced with a database in production)
 let sessions: InterviewSession[] = [];
+=======
+import { authOptions } from '../auth/auth-options';
+import { z } from 'zod';
+import { prisma } from '../../../lib/prisma';
+import { Prisma } from '../../../generated/prisma';
+
+// Define session types inline since we can't find the imported types
+type InterviewType = 'general' | 'technical' | 'behavioral' | 'leadership';
+type SessionStatus = 'scheduled' | 'in-progress' | 'completed' | 'cancelled';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // Schema for session creation
 const sessionCreateSchema = z.object({
@@ -19,7 +30,11 @@ const sessionCreateSchema = z.object({
  * GET /api/sessions
  * Get all sessions for the authenticated user
  */
+<<<<<<< HEAD
 export async function GET(req: NextRequest) {
+=======
+export async function GET() {
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
   try {
     // Get the user session
     const session = await getServerSession(authOptions);
@@ -31,8 +46,20 @@ export async function GET(req: NextRequest) {
       );
     }
     
+<<<<<<< HEAD
     // Filter sessions for this user
     const userSessions = sessions.filter(s => s.userId === session.user.id);
+=======
+    // Fetch all sessions for this user from the database
+    const userSessions = await prisma.interviewSession.findMany({
+      where: {
+        userId: session.user.id
+      },
+      orderBy: {
+        startTime: 'desc'
+      }
+    });
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     
     return NextResponse.json({
       success: true,
@@ -80,6 +107,7 @@ export async function POST(req: NextRequest) {
       );
     }
     
+<<<<<<< HEAD
     // Create a new session
     const newSession: InterviewSession = {
       id: uuidv4(),
@@ -94,6 +122,19 @@ export async function POST(req: NextRequest) {
     
     // Store the session (in a real app, this would save to a database)
     sessions.push(newSession);
+=======
+    // Create a new session in the database
+    const newSession = await prisma.interviewSession.create({
+      data: {
+        userId: session.user.id,
+        type: result.data.type as InterviewType,
+        jobTitle: result.data.jobTitle,
+        company: result.data.company,
+        status: 'scheduled' as SessionStatus,
+        transcriptAvailable: false
+      }
+    });
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     
     return NextResponse.json({
       success: true,
@@ -126,7 +167,13 @@ export async function GET_SESSION(req: NextRequest, { params }: { params: { id: 
     
     // Find the requested session
     const sessionId = params.id;
+<<<<<<< HEAD
     const interviewSession = sessions.find(s => s.id === sessionId);
+=======
+    const interviewSession = await prisma.interviewSession.findUnique({
+      where: { id: sessionId }
+    });
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     
     if (!interviewSession) {
       return NextResponse.json(
@@ -160,7 +207,12 @@ export async function GET_SESSION(req: NextRequest, { params }: { params: { id: 
  * PATCH /api/sessions/:id
  * Update a session status
  */
+<<<<<<< HEAD
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
+=======
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
   try {
     // Get the user session
     const session = await getServerSession(authOptions);
@@ -177,9 +229,17 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     
     // Find the requested session
     const sessionId = params.id;
+<<<<<<< HEAD
     const sessionIndex = sessions.findIndex(s => s.id === sessionId);
     
     if (sessionIndex === -1) {
+=======
+    const interviewSession = await prisma.interviewSession.findUnique({
+      where: { id: sessionId }
+    });
+    
+    if (!interviewSession) {
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
       return NextResponse.json(
         { success: false, error: 'Session not found' },
         { status: 404 }
@@ -187,13 +247,18 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     }
     
     // Check if the user has access to this session
+<<<<<<< HEAD
     if (sessions[sessionIndex].userId !== session.user.id) {
+=======
+    if (interviewSession.userId !== session.user.id) {
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
       return NextResponse.json(
         { success: false, error: 'Forbidden' },
         { status: 403 }
       );
     }
     
+<<<<<<< HEAD
     // Update the session
     const updatedSession = {
       ...sessions[sessionIndex],
@@ -216,6 +281,33 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     
     // Save the updated session
     sessions[sessionIndex] = updatedSession;
+=======
+    // Prepare update data
+    const updateData: Prisma.InterviewSessionUpdateInput = { ...body };
+    
+    // Don't allow overriding these fields
+    delete updateData.id;
+    delete updateData.startTime;
+    
+    // If status is changing to 'completed', add endTime
+    if (body.status === 'completed' && interviewSession.status !== 'completed') {
+      const now = new Date();
+      updateData.endTime = now;
+      
+      // Calculate duration in seconds
+      if (interviewSession.startTime) {
+        const startTime = new Date(interviewSession.startTime).getTime();
+        const endTime = now.getTime();
+        updateData.duration = Math.floor((endTime - startTime) / 1000);
+      }
+    }
+    
+    // Update the session in the database
+    const updatedSession = await prisma.interviewSession.update({
+      where: { id: sessionId },
+      data: updateData
+    });
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
     
     return NextResponse.json({
       success: true,
@@ -228,4 +320,8 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
       { status: 500 }
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf

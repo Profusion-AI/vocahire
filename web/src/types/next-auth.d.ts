@@ -1,5 +1,9 @@
 import "next-auth"
+<<<<<<< HEAD
 import { JWT } from "next-auth/jwt"
+=======
+import "next-auth/jwt"
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 declare module "next-auth" {
   /**

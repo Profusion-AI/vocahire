@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getFileById } from '@/utils/db';
 import { generateDownloadUrl } from '@/utils/s3';
 import { z } from 'zod';
+<<<<<<< HEAD
 import {
   withAuth,
   withResourceOwnership,
@@ -11,6 +12,12 @@ import {
   OwnershipLevel,
   createResourceGetter
 } from '@/middleware';
+=======
+import { withAuth, AuthenticatedRequest } from '@/middlewareUtils/auth';
+import { withResourceOwnership, OwnershipLevel, createResourceGetter } from '@/middlewareUtils/authorization';
+import { withAuthValidation } from '@/middlewareUtils/validation';
+import { withRateLimit } from '@/middlewareUtils/rateLimit';
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
 
 // Create a schema for file ID parameter validation
 const fileIdSchema = z.object({
@@ -64,9 +71,19 @@ export const GET = withAuth(
               expiresAt: new Date(Date.now() + expires * 1000).toISOString(),
             }, { status: 200 });
             
+<<<<<<< HEAD
           } catch (error: any) {
             // Log the error (in a production environment, use proper logging)
             console.error('Error generating download URL:', error.message);
+=======
+          } catch (error: unknown) {
+            // Log the error (in a production environment, use proper logging)
+            if (error && typeof error === "object" && "message" in error) {
+              console.error('Error generating download URL:', (error as { message: string }).message);
+            } else {
+              console.error('Error generating download URL:', error);
+            }
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
             
             // Return a friendly error message to the client
             return NextResponse.json(

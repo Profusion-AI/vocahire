@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -61,3 +62,15 @@ export default function AuthError() {
     </div>
   );
 }
+=======
+import { Suspense } from "react";
+import ErrorInner from "./ErrorInner";
+
+export default function AuthErrorPage() {
+  return (
+    <Suspense>
+      <ErrorInner />
+    </Suspense>
+  );
+}
+>>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
