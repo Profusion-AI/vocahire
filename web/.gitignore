@@ -39,8 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-<<<<<<< HEAD
-=======
+
+# added from main branch
 .ariana/
 .traces/
 .ariana_saved_traces/
@@ -48,4 +48,7 @@ next-env.d.ts
 
 # Sentry Config File
 .env.sentry-build-plugin
->>>>>>> 89fe35bd9ec62ed9401cb176a2f5c6874488bfcf
+
+# Large build artifacts
+/test-results
+/playwright-report
